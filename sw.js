@@ -1,5 +1,5 @@
 // Service worker FitToPlay: network-first con fallback alla cache (funziona offline)
-const CACHE = 'fittoplay-v6';
+const CACHE = 'fittoplay-v7';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest'])).then(() => self.skipWaiting()));
 });

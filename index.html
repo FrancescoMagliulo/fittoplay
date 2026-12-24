@@ -581,6 +581,73 @@ main { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 20px
 .voce-main .card-meta { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .eb-testo .card-meta { white-space: normal; }
 .card-cta + .blocco, .card-cta + section { margin-top: 14px; }
+
+/* ═══════════ Navigazione a sezioni ═══════════ */
+.sottomenu { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; max-width: 720px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 10px) 16px 10px; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.sottomenu::-webkit-scrollbar { display: none; }
+.sm-voce { flex: none; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--testo2); background: var(--card); border: 1px solid var(--bordo); white-space: nowrap; }
+.sm-voce.attiva { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 6px 16px -8px rgba(255,45,135,.8); }
+.sottomenu + .pagina { padding-top: 6px; }
+.saluto { font-size: 15px; font-weight: 700; color: var(--testo2); margin: -6px 0 12px; }
+.anteprima-oggi { list-style: none; padding: 0; margin: 4px 0 16px; display: grid; gap: 4px; font-size: 14px; color: rgba(255,255,255,.85); }
+.anteprima-oggi li::before { content: "•"; color: #FF8A1F; margin-right: 8px; }
+.spazio-sx { margin-left: 8px; }
+.settimana-oggi { margin-top: 12px; }
+.so-testa { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.so-testa h2 { margin: 0; font-size: 16px; }
+.so-giorni { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+.so-giorni span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.so-giorni small { font-size: 11px; font-weight: 700; color: var(--testo2); }
+.so-giorni i { width: 30px; height: 30px; border-radius: 50%; background: var(--card2); display: grid; place-items: center; font-style: normal; font-weight: 800; color: #fff; font-size: 14px; }
+.so-giorni .fatto i { background: var(--grad); }
+.so-giorni .oggi small { color: var(--rosa); }
+.so-giorni .oggi i { box-shadow: 0 0 0 2px var(--rosa); }
+/* Progressi */
+.heatmap { display: flex; gap: 4px; margin-top: 10px; overflow: hidden; }
+.hm-giorni, .hm-col { display: grid; grid-template-rows: repeat(7, 1fr); gap: 4px; }
+.hm-col { flex: 1; min-width: 0; }
+.hm-giorni span { font-size: 9px; color: var(--testo2); line-height: 14px; height: 14px; }
+.hm-col i { display: block; height: 14px; border-radius: 4px; background: var(--card2); }
+.hm-col i.on { background: rgba(255,45,135,.55); }
+.hm-col i.on2 { background: var(--grad); }
+.barre-vol { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.barre-vol li { display: grid; grid-template-columns: 92px 1fr 58px; gap: 8px; align-items: center; font-size: 13px; }
+.bv-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.bv-barra { position: relative; height: 10px; background: var(--card2); border-radius: 6px; }
+.bv-barra i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--grad); }
+.bv-barra b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--testo); opacity: .6; }
+.bv-num { text-align: right; font-weight: 800; }
+.bv-num small { color: var(--testo2); font-weight: 600; }
+.card-test { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card); border: 1px solid var(--bordo); border-radius: var(--raggio); padding: 12px 14px; }
+.ct-valore { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
+.ct-valore strong { font-size: 20px; font-weight: 800; }
+.ct-valore small { font-size: 11px; color: var(--testo2); margin-left: 2px; }
+.ct-valore em { font-style: normal; font-size: 12px; }
+.ct-valore .piu { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #fff; font-weight: 800; }
+.scelta-scheda { margin-bottom: 14px; }
+/* Seduta: prontezza e riscaldamento */
+.prontezza h2 { margin: 2px 0 8px; }
+.riga-domanda { margin-bottom: 10px; }
+.riga-domanda .etichetta { display: block; margin-bottom: 6px; }
+.riscaldamento { padding: 0; overflow: hidden; }
+.riscaldamento.fatto { opacity: .75; }
+.risc-testa { width: 100%; display: flex; align-items: center; gap: 10px; padding: 14px 16px; text-align: left; }
+.riscaldamento .chip { margin: 0 16px 14px; }
+.lista-passi { list-style: none; margin: 0; padding: 0 16px 10px; display: grid; gap: 2px; }
+.lista-passi label { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--bordo); font-size: 14px; }
+.lista-passi input { width: 20px; height: 20px; flex: none; accent-color: var(--rosa); }
+.lista-passi .min0 { flex: 1; }
+.lista-passi em { font-style: normal; font-size: 12px; color: var(--rosa); font-weight: 700; text-align: right; max-width: 40%; }
+.passo-fase { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--testo2); font-weight: 700; }
+.sottomenu { box-sizing: border-box; width: 100%; }
+.card-cta .card-testo { min-width: 0; flex: 1; }
+.card-cta .card-meta { white-space: normal; }
+.card-esercizio .card-testo { min-width: 0; flex: 1; }
+.card-esercizio .card-meta { overflow: hidden; text-overflow: ellipsis; }
+.card-testo { display: flex; flex-direction: column; overflow: hidden; }
+.card-testo > .card-meta { display: block; max-width: 100%; }
+.blocco .chips .chip { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.sm-voce { padding: 8px 13px; }
 </style>
   </head>
   <body>
@@ -17775,51 +17842,79 @@ defs["@/App"]=function(module,exports,require){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.App = App;
 const jsx_runtime_1 = require("react/jsx-runtime");
+const react_1 = require("react");
 const router_1 = require("./lib/router");
+const storage_1 = require("./lib/storage");
+const store_1 = require("./lib/store");
 const TabBar_1 = require("./components/TabBar");
-const Home_1 = require("./pages/Home");
+const Oggi_1 = require("./pages/Oggi");
 const Libreria_1 = require("./pages/Libreria");
 const DettaglioEsercizio_1 = require("./pages/DettaglioEsercizio");
 const Allenamento_1 = require("./pages/Allenamento");
 const Schede_1 = require("./pages/Schede");
 const Sport_1 = require("./pages/Sport");
-const react_1 = require("react");
-const storage_1 = require("./lib/storage");
-const store_1 = require("./lib/store");
 const Profilo_1 = require("./pages/Profilo");
 const Check_1 = require("./pages/Check");
 const NuovoEsercizio_1 = require("./pages/NuovoEsercizio");
-const TAB = ['home', 'esercizi', 'allenamento', 'schede', 'sport'];
+const Progressi_1 = require("./pages/Progressi");
+const Blocchi_1 = require("./pages/Blocchi");
+/** Sottomenu a pillole in cima alle sezioni con più pagine */
+function Sottomenu({ voci, attiva }) {
+    return (0, jsx_runtime_1.jsx)("nav", { className: "sottomenu", "aria-label": "Sottosezioni", children: voci.map(([id, label, dest]) => (0, jsx_runtime_1.jsx)("button", { type: "button", className: 'sm-voce' + (attiva === id ? ' attiva' : ''), "aria-current": attiva === id ? 'page' : undefined, onClick: () => (0, router_1.vai)(dest), children: label }, id)) });
+}
+const MENU_PIANO = [['percorso', 'Percorso', 'sport'], ['schede', 'Schede', 'schede'], ['blocchi', 'Circuiti', 'piano/blocchi']];
+const MENU_PROGRESSI = [['panoramica', 'Panoramica', 'progressi'], ['test', 'Test', 'progressi/test'], ['check', 'Foto', 'check'], ['storico', 'Storico', 'allenamento/storico']];
 function App() {
     const [sezione = 'home', p1, p2] = (0, router_1.useHashRoute)();
     const [obFatto, setObFatto] = (0, react_1.useState)(() => !!(0, storage_1.leggi)('onboardingVisto', false) || !!(0, store_1.getStato)().profilo);
     if (!obFatto)
         return (0, jsx_runtime_1.jsx)("div", { className: "app", children: (0, jsx_runtime_1.jsx)("main", { children: (0, jsx_runtime_1.jsx)(Profilo_1.Onboarding, { onFine: () => setObFatto(true) }) }) });
-    let pagina;
+    let pagina, tab = 'home';
+    const conMenu = (menu, att, el) => (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(Sottomenu, { voci: menu, attiva: att }), el] });
     switch (sezione) {
-        case 'esercizi':
-            pagina = p1 === 'nuovo' ? (0, jsx_runtime_1.jsx)(NuovoEsercizio_1.NuovoEsercizio, {}) : p1 === 'modifica' ? (0, jsx_runtime_1.jsx)(NuovoEsercizio_1.NuovoEsercizio, { id: p2 }) : p1 ? (0, jsx_runtime_1.jsx)(DettaglioEsercizio_1.DettaglioEsercizio, { id: p1 }) : (0, jsx_runtime_1.jsx)(Libreria_1.Libreria, {});
-            break;
-        case 'allenamento':
-            pagina = (0, jsx_runtime_1.jsx)(Allenamento_1.Allenamento, { sub: p1, param: p2 });
-            break;
-        case 'schede':
-            pagina = (0, jsx_runtime_1.jsx)(Schede_1.Schede, { a: p1, b: p2 });
+        case 'piano':
+            tab = 'piano';
+            pagina = p1 === 'schede' ? conMenu(MENU_PIANO, 'schede', (0, jsx_runtime_1.jsx)(Schede_1.Schede, {})) : p1 === 'blocchi' ? conMenu(MENU_PIANO, 'blocchi', (0, jsx_runtime_1.jsx)(Blocchi_1.Blocchi, {})) : conMenu(MENU_PIANO, 'percorso', (0, jsx_runtime_1.jsx)(Sport_1.Sport, {}));
             break;
         case 'sport':
-            pagina = (0, jsx_runtime_1.jsx)(Sport_1.Sport, { sub: p1, param: p2 });
+            tab = 'piano';
+            pagina = p1 ? (0, jsx_runtime_1.jsx)(Sport_1.Sport, { sub: p1, param: p2 }) : conMenu(MENU_PIANO, 'percorso', (0, jsx_runtime_1.jsx)(Sport_1.Sport, {}));
             break;
-        case 'profilo':
-            pagina = (0, jsx_runtime_1.jsx)(Profilo_1.Profilo, {});
+        case 'schede':
+            tab = 'piano';
+            pagina = p1 ? (0, jsx_runtime_1.jsx)(Schede_1.Schede, { a: p1, b: p2 }) : conMenu(MENU_PIANO, 'schede', (0, jsx_runtime_1.jsx)(Schede_1.Schede, {}));
+            break;
+        case 'allenamento':
+            if (p1 === 'storico') {
+                tab = 'progressi';
+                pagina = conMenu(MENU_PROGRESSI, 'storico', (0, jsx_runtime_1.jsx)(Allenamento_1.Allenamento, { sub: p1 }));
+            }
+            else {
+                tab = p1 === 'sessione' ? 'progressi' : 'allenamento';
+                pagina = (0, jsx_runtime_1.jsx)(Allenamento_1.Allenamento, { sub: p1, param: p2 });
+            }
+            break;
+        case 'progressi':
+            tab = 'progressi';
+            pagina = p1 === 'test' ? conMenu(MENU_PROGRESSI, 'test', (0, jsx_runtime_1.jsx)(Progressi_1.Test, {})) : conMenu(MENU_PROGRESSI, 'panoramica', (0, jsx_runtime_1.jsx)(Progressi_1.Progressi, {}));
             break;
         case 'check':
-            pagina = (0, jsx_runtime_1.jsx)(Check_1.Check, { sub: p1, id: p2 });
+            tab = 'progressi';
+            pagina = p1 ? (0, jsx_runtime_1.jsx)(Check_1.Check, { sub: p1, id: p2 }) : conMenu(MENU_PROGRESSI, 'check', (0, jsx_runtime_1.jsx)(Check_1.Check, {}));
             break;
-        default: pagina = (0, jsx_runtime_1.jsx)(Home_1.Home, {});
+        case 'tu':
+        case 'profilo':
+            tab = 'tu';
+            pagina = (0, jsx_runtime_1.jsx)(Profilo_1.Profilo, {});
+            break;
+        case 'esercizi':
+            tab = 'tu';
+            pagina = p1 === 'nuovo' ? (0, jsx_runtime_1.jsx)(NuovoEsercizio_1.NuovoEsercizio, {}) : p1 === 'modifica' ? (0, jsx_runtime_1.jsx)(NuovoEsercizio_1.NuovoEsercizio, { id: p2 }) : p1 ? (0, jsx_runtime_1.jsx)(DettaglioEsercizio_1.DettaglioEsercizio, { id: p1 }) : (0, jsx_runtime_1.jsx)(Libreria_1.Libreria, {});
+            break;
+        default: pagina = (0, jsx_runtime_1.jsx)(Oggi_1.Oggi, {});
     }
-    return ((0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsx)("main", { children: pagina }, [sezione, p1, p2].join('/')), (0, jsx_runtime_1.jsx)(TabBar_1.TabBar, { attiva: TAB.includes(sezione) ? sezione : 'home' })] }));
+    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsx)("main", { children: pagina }, [sezione, p1, p2].join('/')), (0, jsx_runtime_1.jsx)(TabBar_1.TabBar, { attiva: tab })] });
 }
-
 };
 defs["@/components/Badge"]=function(module,exports,require){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -18004,6 +18099,65 @@ function Wordmark({ grande = false }) {
 }
 
 };
+defs["@/components/PreSeduta"]=function(module,exports,require){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.valutaProntezza = valutaProntezza;
+exports.adatta = adatta;
+exports.PreSeduta = PreSeduta;
+exports.Defaticamento = Defaticamento;
+const jsx_runtime_1 = require("react/jsx-runtime");
+// Prima della seduta: "Come stai oggi?" + riscaldamento. Dopo: defaticamento.
+const react_1 = require("react");
+const store_1 = require("../lib/store");
+const riscaldamento_1 = require("../lib/riscaldamento");
+const periodizzazione_1 = require("../lib/periodizzazione");
+const progressione_1 = require("../lib/progressione");
+const DOMANDE = [
+    { id: 'sonno', label: 'Come hai dormito?', opz: ['Male', 'Così così', 'Bene'] },
+    { id: 'energia', label: 'Energia', opz: ['Bassa', 'Normale', 'Alta'] },
+    { id: 'dolori', label: 'Dolori o fastidi', opz: ['Sì', 'Un po\'', 'No'] },
+];
+function valutaProntezza(r) {
+    var _a, _b, _c;
+    const p = ((_a = r.sonno) !== null && _a !== void 0 ? _a : 1) + ((_b = r.energia) !== null && _b !== void 0 ? _b : 1) + ((_c = r.dolori) !== null && _c !== void 0 ? _c : 2);
+    if (p >= 4)
+        return { livello: 0, titolo: 'Giornata buona 💪', testo: 'Segui il programma come previsto.' };
+    if (p >= 2)
+        return { livello: 1, titolo: 'Giornata leggera', testo: 'Una serie in meno per esercizio e carichi −10%. Allenarsi così è meglio che saltare.' };
+    return { livello: 2, titolo: 'Giornata di recupero', testo: 'Due serie in meno e carichi −20%: muoviti bene, senza fatica. Ascolta il corpo.' };
+}
+function adatta(voci, livello) {
+    if (!livello)
+        return voci;
+    const k = livello === 1 ? 0.9 : 0.8, meno = livello;
+    return voci.map(v => {
+        const e = (0, progressione_1.esercizioDi)(v.esercizioId);
+        const n = Math.max(Math.min(livello === 1 ? 2 : 1, v.serie.length), v.serie.length - meno);
+        return { ...v, serie: v.serie.slice(0, n).map((x) => (x.fatto || !x.kg || !e ? x : { ...x, kg: (0, progressione_1.arrotonda)(x.kg * k, e) })) };
+    });
+}
+function PreSeduta({ s }) {
+    var _a;
+    const { profilo, piano } = (0, store_1.useStore)();
+    const [r, setR] = (0, react_1.useState)({});
+    const [apri, setApri] = (0, react_1.useState)(!s.riscaldamentoFatto);
+    const [spunte, setSpunte] = (0, react_1.useState)({});
+    const fase = piano ? (_a = (0, periodizzazione_1.bloccoCorrente)(piano).blocco) === null || _a === void 0 ? void 0 : _a.fase : undefined;
+    const passi = (0, riscaldamento_1.riscaldamento)(s.voci, profilo, fase);
+    const pr = s.prontezza;
+    const conferma = () => {
+        const v = valutaProntezza(r);
+        (0, store_1.aggiornaInCorso)({ ...s, voci: adatta(s.voci, v.livello), prontezza: { ...r, livello: v.livello, adattata: v.livello > 0, originali: v.livello ? s.voci : undefined } });
+    };
+    const annulla = () => (0, store_1.aggiornaInCorso)({ ...s, voci: pr.originali.map((o) => { var _a; return (_a = s.voci.find((x) => x.uid === o.uid && x.serie.some((y) => y.fatto))) !== null && _a !== void 0 ? _a : o; }), prontezza: { ...pr, adattata: false, livello: 0, annullato: true, originali: undefined } });
+    return (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [!pr && (0, jsx_runtime_1.jsxs)("section", { className: "blocco prontezza anim", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Prima di iniziare" }), (0, jsx_runtime_1.jsx)("h2", { children: "Come stai oggi?" }), DOMANDE.map(d => (0, jsx_runtime_1.jsxs)("div", { className: "riga-domanda", children: [(0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: d.label }), (0, jsx_runtime_1.jsx)("div", { className: "seg piccolo", children: d.opz.map((o, i) => (0, jsx_runtime_1.jsx)("button", { type: "button", "aria-pressed": r[d.id] === i, className: 'seg-btn' + (r[d.id] === i ? ' attiva' : ''), onClick: () => setR({ ...r, [d.id]: i }), children: o }, o)) })] }, d.id)), (0, jsx_runtime_1.jsxs)("div", { className: "riga-bottoni", children: [(0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-secondario", onClick: () => (0, store_1.aggiornaInCorso)({ ...s, prontezza: { saltato: true } }), children: "Salta" }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-primario largo", disabled: Object.keys(r).length < 3, onClick: conferma, children: Object.keys(r).length < 3 ? 'Rispondi alle 3 domande' : 'Conferma' })] })] }), pr && !pr.saltato && pr.livello !== undefined && (0, jsx_runtime_1.jsxs)("div", { className: 'avviso anim' + (pr.livello ? '' : ' info'), role: "status", children: [(0, jsx_runtime_1.jsx)("strong", { children: valutaProntezza(pr).titolo }), (0, jsx_runtime_1.jsx)("p", { children: pr.annullato ? 'Hai scelto di seguire il programma completo.' : valutaProntezza(pr).testo }), pr.adattata && (0, jsx_runtime_1.jsx)("p", { className: "card-meta", children: "Questa seduta non conta per la progressione: la prossima volta ritrovi i carichi pieni." }), pr.dolori === 0 && (0, jsx_runtime_1.jsx)("p", { className: "card-meta", children: "Con dolore: evita gli esercizi che lo provocano (puoi toglierli con la \u2715). Se persiste, consulta un fisioterapista." }), pr.adattata && pr.originali && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "link", onClick: annulla, children: "Preferisco il programma completo" })] }), (0, jsx_runtime_1.jsxs)("section", { className: 'blocco riscaldamento' + (s.riscaldamentoFatto ? ' fatto' : ''), children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", className: "risc-testa", "aria-expanded": apri, onClick: () => setApri(!apri), children: [(0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsxs)("span", { className: "card-titolo", children: ["\uD83D\uDD25 Riscaldamento \u00B7 ", (0, riscaldamento_1.minuti)(passi), " min"] }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta", children: s.riscaldamentoFatto ? 'Fatto ✓' : 'Costruito sulla seduta di oggi' })] }), (0, jsx_runtime_1.jsx)("span", { className: "chevron", "aria-hidden": true, children: apri ? '−' : '+' })] }), apri && (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("ul", { className: "lista-passi", children: passi.map((x, i) => (0, jsx_runtime_1.jsx)("li", { children: (0, jsx_runtime_1.jsxs)("label", { children: [(0, jsx_runtime_1.jsx)("input", { type: "checkbox", checked: !!spunte[i], onChange: e => setSpunte({ ...spunte, [i]: e.target.checked }) }), (0, jsx_runtime_1.jsxs)("span", { className: "min0", children: [(0, jsx_runtime_1.jsx)("span", { className: "passo-fase", children: x.fase }), " ", x.nome] }), (0, jsx_runtime_1.jsx)("em", { children: x.dose })] }) }, i)) }), !s.riscaldamentoFatto && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "chip attiva", onClick: () => { (0, store_1.aggiornaInCorso)({ ...s, riscaldamentoFatto: true }); setApri(false); }, children: "Riscaldamento fatto \u2713" })] })] })] });
+}
+function Defaticamento({ s }) {
+    const [apri, setApri] = (0, react_1.useState)(false);
+    const passi = (0, riscaldamento_1.defaticamento)(s.voci);
+    return (0, jsx_runtime_1.jsxs)("section", { className: "blocco riscaldamento", children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", className: "risc-testa", "aria-expanded": apri, onClick: () => setApri(!apri), children: [(0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsxs)("span", { className: "card-titolo", children: ["\uD83E\uDDD8 Defaticamento \u00B7 ", (0, riscaldamento_1.minuti)(passi), " min"] }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta", children: "Allungamenti statici solo a fine seduta" })] }), (0, jsx_runtime_1.jsx)("span", { className: "chevron", "aria-hidden": true, children: apri ? '−' : '+' })] }), apri && (0, jsx_runtime_1.jsx)("ul", { className: "lista-passi", children: passi.map((x, i) => (0, jsx_runtime_1.jsx)("li", { children: (0, jsx_runtime_1.jsxs)("label", { children: [(0, jsx_runtime_1.jsx)("input", { type: "checkbox" }), (0, jsx_runtime_1.jsxs)("span", { className: "min0", children: [(0, jsx_runtime_1.jsx)("span", { className: "passo-fase", children: x.fase }), " ", x.nome] }), (0, jsx_runtime_1.jsx)("em", { children: x.dose })] }) }, i)) })] });
+}
+};
 defs["@/components/SceltaEsercizio"]=function(module,exports,require){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SceltaEsercizio = SceltaEsercizio;
@@ -18028,21 +18182,24 @@ function SceltaEsercizio({ onScegli, onChiudi, titolo = 'Aggiungi esercizio' }) 
 };
 defs["@/components/TabBar"]=function(module,exports,require){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.TABS = void 0;
 exports.TabBar = TabBar;
 const jsx_runtime_1 = require("react/jsx-runtime");
 const router_1 = require("../lib/router");
 const Icone_1 = require("./Icone");
-const TABS = [
-    { id: 'home', label: 'Home', Icona: Icone_1.IconaHome },
-    { id: 'esercizi', label: 'Esercizi', Icona: Icone_1.IconaManubrio },
+const IconaGrafico = ({ size = 23 }) => (0, jsx_runtime_1.jsx)("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, children: (0, jsx_runtime_1.jsx)("path", { d: "M4 20V10M10 20V4M16 20v-7M22 20H2" }) });
+const IconaTu = ({ size = 23 }) => (0, jsx_runtime_1.jsxs)("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": true, children: [(0, jsx_runtime_1.jsx)("circle", { cx: "12", cy: "8", r: "4" }), (0, jsx_runtime_1.jsx)("path", { d: "M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" })] });
+exports.TABS = [
+    { id: 'home', label: 'Oggi', Icona: Icone_1.IconaHome },
+    { id: 'piano', label: 'Piano', Icona: Icone_1.IconaScheda },
     { id: 'allenamento', label: 'Allenati', Icona: Icone_1.IconaPlay },
-    { id: 'schede', label: 'Schede', Icona: Icone_1.IconaScheda },
-    { id: 'sport', label: 'Percorso', Icona: Icone_1.IconaTrofeo },
+    { id: 'progressi', label: 'Progressi', Icona: IconaGrafico },
+    { id: 'tu', label: 'Tu', Icona: IconaTu },
 ];
+const DEST = { piano: 'sport' };
 function TabBar({ attiva }) {
-    return ((0, jsx_runtime_1.jsx)("nav", { className: "tabbar", "aria-label": "Navigazione principale", children: TABS.map(({ id, label, Icona }) => ((0, jsx_runtime_1.jsxs)("button", { type: "button", className: 'tab' + (attiva === id ? ' attiva' : ''), "aria-current": attiva === id ? 'page' : undefined, onClick: () => (0, router_1.vai)(id), children: [(0, jsx_runtime_1.jsx)("span", { className: "tab-icona", children: (0, jsx_runtime_1.jsx)(Icona, { size: 23 }) }), (0, jsx_runtime_1.jsx)("span", { children: label })] }, id))) }));
+    return (0, jsx_runtime_1.jsx)("nav", { className: "tabbar", "aria-label": "Navigazione principale", children: exports.TABS.map(({ id, label, Icona }) => (0, jsx_runtime_1.jsxs)("button", { type: "button", className: 'tab' + (attiva === id ? ' attiva' : ''), "aria-current": attiva === id ? 'page' : undefined, onClick: () => { var _a; return (0, router_1.vai)((_a = DEST[id]) !== null && _a !== void 0 ? _a : id); }, children: [(0, jsx_runtime_1.jsx)("span", { className: "tab-icona", children: (0, jsx_runtime_1.jsx)(Icona, { size: 23 }) }), (0, jsx_runtime_1.jsx)("span", { children: label })] }, id)) });
 }
-
 };
 defs["@/components/TimerRecupero"]=function(module,exports,require){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -19288,6 +19445,40 @@ const sportDi = (id) => exports.SPORT.find(s => s.id === id) ?? exports.PROFILI_
 exports.sportDi = sportDi;
 
 };
+defs["@/data/test"]=function(module,exports,require){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.vo2Cooper = exports.testDi = exports.CATEGORIE_TEST = exports.TEST = void 0;
+exports.TEST = [
+    { id: 'salto-verticale', nome: 'Salto verticale', unita: 'cm', meglio: 'alto', categoria: 'Esplosività',
+        come: ['In piedi di fianco a un muro, braccio teso in alto: segna il punto più alto che tocchi.', 'Salta con contromovimento e slancio delle braccia, tocca il muro più in alto possibile.', 'La differenza tra i due segni è il tuo salto. Fai 3 prove, tieni la migliore.', 'In alternativa usa un\'app che misura il salto dal video.'] },
+    { id: 'salto-lungo', nome: 'Salto in lungo da fermo', unita: 'cm', meglio: 'alto', categoria: 'Esplosività',
+        come: ['Piedi dietro una linea, alla larghezza delle anche.', 'Salta in avanti a piedi pari con slancio delle braccia e atterra stabile.', 'Misura dalla linea al tallone più arretrato. 3 prove, tieni la migliore.'] },
+    { id: 'sprint-10', nome: 'Sprint 10 m', unita: 's', meglio: 'basso', categoria: 'Velocità', decimali: 2,
+        come: ['Partenza da fermo in piedi, un piede avanti.', 'Un amico cronometra dalla tua prima mossa al passaggio sui 10 m (o usa un\'app con il video).', 'Recupero completo tra le prove (2-3 minuti). Tieni la migliore di 3.'] },
+    { id: 'sprint-20', nome: 'Sprint 20 m', unita: 's', meglio: 'basso', categoria: 'Velocità', decimali: 2,
+        come: ['Come lo sprint 10 m, ma su 20 metri.', 'Sempre stessa superficie e stesse scarpe per poter confrontare i risultati.'] },
+    { id: 'cooper', nome: 'Test di Cooper (12 minuti)', unita: 'm', meglio: 'alto', categoria: 'Resistenza',
+        come: ['Riscaldati bene, poi corri per 12 minuti percorrendo più strada possibile (meglio su pista).', 'Registra i metri percorsi: l\'app stima anche il tuo VO2max.'] },
+    { id: 'plank', nome: 'Plank massimo', unita: 's', meglio: 'alto', categoria: 'Core',
+        come: ['Plank sugli avambracci, corpo in linea.', 'Fermati quando il bacino scende o sale: conta solo il tempo con la tecnica corretta.'] },
+    { id: 'trazioni-max', nome: 'Trazioni massime', unita: 'rip', meglio: 'alto', categoria: 'Forza',
+        come: ['Presa prona poco più larga delle spalle, partenza a braccia tese.', 'Conta solo le ripetizioni con il mento sopra la sbarra, senza slanci.'] },
+    { id: 'piegamenti-max', nome: 'Piegamenti massimi', unita: 'rip', meglio: 'alto', categoria: 'Forza',
+        come: ['Corpo in linea, petto fino a 5 cm dal pavimento a ogni ripetizione.', 'Fermati quando perdi la posizione.'] },
+    { id: '1rm-squat', nome: 'Massimale squat', unita: 'kg', meglio: 'alto', categoria: 'Forza', eid: 'squat',
+        come: ['Riscaldamento progressivo, poi singole sempre più pesanti con 3-5 minuti di recupero.', 'Fallo solo con assistenza o con i fermi di sicurezza. Se preferisci, usa il massimale stimato dagli allenamenti.'] },
+    { id: '1rm-panca', nome: 'Massimale panca', unita: 'kg', meglio: 'alto', categoria: 'Forza', eid: 'panca-piana',
+        come: ['Riscaldamento progressivo, poi singole sempre più pesanti con 3-5 minuti di recupero.', 'Sempre con qualcuno che ti assiste.'] },
+    { id: '1rm-stacco', nome: 'Massimale stacco', unita: 'kg', meglio: 'alto', categoria: 'Forza', eid: 'stacco-terra',
+        come: ['Riscaldamento progressivo, poi singole sempre più pesanti con 3-5 minuti di recupero.', 'Fermati se la schiena perde la posizione neutra.'] },
+];
+exports.CATEGORIE_TEST = ['Esplosività', 'Velocità', 'Resistenza', 'Forza', 'Core'];
+const testDi = (id) => exports.TEST.find(t => t.id === id);
+exports.testDi = testDi;
+/** VO2max stimato dal test di Cooper: (metri − 504,9) / 44,73 */
+const vo2Cooper = (m) => Math.max(0, (m - 504.9) / 44.73);
+exports.vo2Cooper = vo2Cooper;
+};
 defs["@/lib/adatta"]=function(module,exports,require){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.tipoPerNumero = exports.NOMI_BLOCCO = exports.consentito = void 0;
@@ -20037,7 +20228,7 @@ const isDeload = (sett, ogni) => ogni > 0 && sett % ogni === 0;
 function logPerSettimana(voce, scheda, sessioni) {
     const mappa = new Map();
     for (const s of sessioni) {
-        if (s.schedaId !== scheda.id)
+        if (s.schedaId !== scheda.id || s.prontezza?.adattata)
             continue;
         const w = (0, util_1.settimanaDi)(s.inizio, scheda.inizio);
         for (const v of s.voci) {
@@ -20221,6 +20412,80 @@ function prossimoGiorno(scheda, sessioni) {
 }
 
 };
+defs["@/lib/riscaldamento"]=function(module,exports,require){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.minuti = void 0;
+exports.riscaldamento = riscaldamento;
+exports.defaticamento = defaticamento;
+// Riscaldamento e defaticamento costruiti sulla seduta, sul piano e sulle zone delicate
+const progressione_1 = require("./progressione");
+function gruppiSeduta(voci) {
+    const g = new Set(voci.map(v => { var _a; return (_a = (0, progressione_1.esercizioDi)(v.esercizioId)) === null || _a === void 0 ? void 0 : _a.gruppo; }).filter(Boolean));
+    return {
+        gambe: ['Gambe', 'Glutei', 'Pliometria', 'Potenza'].some(x => g.has(x)),
+        alto: ['Petto', 'Schiena', 'Spalle', 'Braccia'].some(x => g.has(x)),
+        salti: g.has('Pliometria') || g.has('Potenza'),
+    };
+}
+function riscaldamento(voci, profilo, fase) {
+    var _a;
+    const { gambe, alto, salti } = gruppiSeduta(voci);
+    const inf = (_a = profilo === null || profilo === void 0 ? void 0 : profilo.infortuni) !== null && _a !== void 0 ? _a : [];
+    const p = [{ fase: 'Generale', nome: 'Bici, vogatore o corsa leggera', dose: "3-5'" }];
+    if (gambe)
+        p.push({ fase: 'Mobilità', nome: 'Affondo con rotazione del busto', dose: '5 per lato' });
+    if (alto)
+        p.push({ fase: 'Mobilità', nome: 'Circonduzioni di braccia e spalle', dose: '10 avanti + 10 indietro' });
+    if (gambe)
+        p.push({ fase: 'Mobilità', nome: 'Caviglia al muro (ginocchio oltre la punta)', dose: '10 per lato' }, { fase: 'Mobilità', nome: 'Mobilità anche 90/90', dose: '5 per lato' });
+    if (alto)
+        p.push({ fase: 'Mobilità', nome: 'Gatto-mucca (schiena)', dose: '8' });
+    if (inf.includes('spalla'))
+        p.push({ fase: 'Attivazione', nome: 'Extrarotazioni con elastico', dose: '12 per lato' });
+    if (gambe)
+        p.push({ fase: 'Attivazione', nome: 'Ponte glutei', dose: '10' });
+    if (alto)
+        p.push({ fase: 'Attivazione', nome: 'Aperture con elastico (band pull-apart)', dose: '15' });
+    if (gambe)
+        p.push({ fase: 'Attivazione', nome: 'Passi laterali con elastico alle ginocchia', dose: '10 per lato' });
+    if (alto && !inf.includes('spalla'))
+        p.push({ fase: 'Attivazione', nome: 'Extrarotazioni con elastico', dose: '12 per lato' });
+    p.push({ fase: 'Attivazione', nome: 'Dead bug', dose: '6 per lato' });
+    if (inf.includes('ginocchio'))
+        p.push({ fase: 'Zona delicata', nome: 'Step-down lento dal gradino', dose: '6 per lato' });
+    if (inf.includes('caviglia'))
+        p.push({ fase: 'Zona delicata', nome: 'Calf raise lenti + equilibrio su una gamba', dose: "12 + 20\" per lato" });
+    if (inf.includes('schiena'))
+        p.push({ fase: 'Zona delicata', nome: 'Bird dog', dose: '6 per lato' });
+    if (inf.includes('anca'))
+        p.push({ fase: 'Zona delicata', nome: 'Adductor rock-back (quadrupedia, gamba di lato)', dose: '8 per lato' });
+    if (inf.includes('gomito'))
+        p.push({ fase: 'Zona delicata', nome: 'Flesso-estensioni dei polsi con elastico leggero', dose: '15' });
+    if (salti || fase === 'potenza' || fase === 'picco')
+        p.push({ fase: 'Potenziamento', nome: 'Skip e calciata', dose: '2 × 15 m' }, { fase: 'Potenziamento', nome: 'Salti progressivi', dose: '3 salti al 50-70-90%' });
+    const cap = { Mobilità: 3, Attivazione: 3, 'Zona delicata': 2 };
+    const conta = {};
+    const filtrati = p.filter(x => { var _a; conta[x.fase] = ((_a = conta[x.fase]) !== null && _a !== void 0 ? _a : 0) + 1; return !cap[x.fase] || conta[x.fase] <= cap[x.fase]; });
+    p.length = 0;
+    p.push(...filtrati);
+    const primo = voci.map(v => (0, progressione_1.esercizioDi)(v.esercizioId)).find(e => (e === null || e === void 0 ? void 0 : e.tracking) === 'carico');
+    if (primo)
+        p.push({ fase: 'Avvicinamento', nome: `Serie leggere di ${primo.nome}`, dose: '2-3 serie: ~40% → 60% → 80%, poche ripetizioni' });
+    return p;
+}
+function defaticamento(voci) {
+    const { gambe, alto } = gruppiSeduta(voci);
+    const p = [{ fase: 'Ritorno alla calma', nome: 'Camminata o bici molto leggera', dose: "3-5'" }];
+    if (gambe)
+        p.push({ fase: 'Allungamento', nome: 'Flessori dell\'anca (affondo a terra)', dose: '30" per lato' }, { fase: 'Allungamento', nome: 'Femorali (gamba tesa su un rialzo)', dose: '30" per lato' }, { fase: 'Allungamento', nome: 'Polpacci al muro', dose: '30" per lato' });
+    if (alto)
+        p.push({ fase: 'Allungamento', nome: 'Pettorali allo stipite della porta', dose: '30" per lato' }, { fase: 'Allungamento', nome: 'Dorsali (posizione del bambino)', dose: '45"' });
+    p.push({ fase: 'Respirazione', nome: 'Respiro lento: 4" dentro, 6" fuori', dose: "1'" });
+    return p;
+}
+const minuti = (p) => Math.max(5, Math.round(4 + (p.length - 1) * 0.6));
+exports.minuti = minuti;
+};
 defs["@/lib/router"]=function(module,exports,require){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.useHashRoute = useHashRoute;
@@ -20335,6 +20600,118 @@ function esitoProgressione(s, scheda, sessioni) {
 }
 
 };
+defs["@/lib/statistiche"]=function(module,exports,require){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.oggi = exports.lunediDi = void 0;
+exports.serieSettimane = serieSettimane;
+exports.giorniAllenatiSettimana = giorniAllenatiSettimana;
+exports.griglia = griglia;
+exports.andamento = andamento;
+exports.record = record;
+exports.volumeGruppi = volumeGruppi;
+// Statistiche per Progressi e Oggi: costanza, record, massimali, volume per gruppo
+const progressione_1 = require("./progressione");
+const util_1 = require("./util");
+const GIORNO = 86400000;
+const lunediDi = (iso) => (0, util_1.lunedi)(new Date(iso)).getTime();
+exports.lunediDi = lunediDi;
+/** Settimane consecutive con almeno un allenamento (la settimana in corso conta se c'è già una seduta) */
+function serieSettimane(sessioni) {
+    const sett = new Set(sessioni.map(s => (0, exports.lunediDi)(s.inizio)));
+    let w = (0, util_1.lunedi)(new Date()).getTime();
+    if (!sett.has(w))
+        w -= 7 * GIORNO;
+    let n = 0;
+    while (sett.has(w)) {
+        n++;
+        w -= 7 * GIORNO;
+    }
+    return n;
+}
+function giorniAllenatiSettimana(sessioni) {
+    const l = (0, util_1.lunedi)(new Date()).getTime();
+    const giorni = new Set();
+    for (const s of sessioni) {
+        const t = new Date(s.inizio).getTime();
+        if (t >= l && t < l + 7 * GIORNO)
+            giorni.add((new Date(s.inizio).getDay() + 6) % 7);
+    }
+    return giorni;
+}
+/** Griglia ultime n settimane × 7 giorni (numero di sedute) */
+function griglia(sessioni, n = 12) {
+    const l = (0, util_1.lunedi)(new Date()).getTime() - (n - 1) * 7 * GIORNO;
+    const g = Array.from({ length: n }, () => Array(7).fill(0));
+    for (const s of sessioni) {
+        const t = new Date(s.inizio);
+        const d = Math.floor(((0, util_1.lunedi)(t).getTime() - l) / (7 * GIORNO) + 0.01);
+        if (d >= 0 && d < n)
+            g[d][(t.getDay() + 6) % 7]++;
+    }
+    return g;
+}
+/** Miglior valore per seduta di un esercizio (massimale stimato, oppure ripetizioni/secondi) */
+function andamento(id, sessioni) {
+    var _a;
+    const e = (0, progressione_1.esercizioDi)(id);
+    const carico = (e === null || e === void 0 ? void 0 : e.tracking) === 'carico';
+    const out = [];
+    for (const s of [...sessioni].sort((a, b) => a.inizio.localeCompare(b.inizio))) {
+        let best = null;
+        for (const v of s.voci)
+            if (v.esercizioId === id)
+                for (const x of v.serie) {
+                    if (!x.fatto || !x.reps)
+                        continue;
+                    const val = carico ? (x.kg ? (0, util_1.e1rm)(x.kg, Math.min(x.reps, 12)) : 0) : x.reps;
+                    if (val > 0 && (!best || val > best.valore))
+                        best = { data: s.inizio, valore: val, kg: (_a = x.kg) !== null && _a !== void 0 ? _a : 0, reps: x.reps };
+                }
+        if (best)
+            out.push(best);
+    }
+    return out;
+}
+function record(sessioni) {
+    const ids = new Set();
+    sessioni.forEach(s => s.voci.forEach((v) => ids.add(v.esercizioId)));
+    const out = [];
+    for (const id of ids) {
+        const e = (0, progressione_1.esercizioDi)(id);
+        if (!e)
+            continue;
+        const a = andamento(id, sessioni);
+        if (!a.length)
+            continue;
+        const best = a.reduce((m, p) => (p.valore > m.valore ? p : m));
+        const primo = a[0].valore;
+        out.push({ id, nome: e.nome, carico: e.tracking === 'carico', best, sedute: a.length, nuovo: a.length > 1 && Date.now() - new Date(best.data).getTime() < 14 * GIORNO && best !== a[0], migliora: primo ? (best.valore / primo - 1) * 100 : 0 });
+    }
+    return out.sort((x, y) => y.best.data.localeCompare(x.best.data));
+}
+/** Serie completate per gruppo muscolare: questa settimana e media delle 4 precedenti */
+function volumeGruppi(sessioni) {
+    var _a, _b;
+    const l = (0, util_1.lunedi)(new Date()).getTime();
+    const ora = {}, prima = {};
+    for (const s of sessioni) {
+        const t = new Date(s.inizio).getTime();
+        const dest = t >= l ? ora : t >= l - 28 * GIORNO ? prima : null;
+        if (!dest)
+            continue;
+        for (const v of s.voci) {
+            const g = (_a = (0, progressione_1.esercizioDi)(v.esercizioId)) === null || _a === void 0 ? void 0 : _a.gruppo;
+            if (!g)
+                continue;
+            dest[g] = ((_b = dest[g]) !== null && _b !== void 0 ? _b : 0) + v.serie.filter((x) => x.fatto).length;
+        }
+    }
+    const gruppi = [...new Set([...Object.keys(ora), ...Object.keys(prima)])];
+    return gruppi.map(g => { var _a, _b; return ({ gruppo: g, ora: (_a = ora[g]) !== null && _a !== void 0 ? _a : 0, media: Math.round((((_b = prima[g]) !== null && _b !== void 0 ? _b : 0) / 4) * 10) / 10 }); }).sort((a, b) => b.ora - a.ora || b.media - a.media);
+}
+const oggi = () => (0, util_1.oggiISO)();
+exports.oggi = oggi;
+};
 defs["@/lib/storage"]=function(module,exports,require){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.usePersistedState = usePersistedState;
@@ -20391,8 +20768,9 @@ let stato = {
     circuiti: (0, storage_1.leggi)('circuiti', []),
     profilo: (0, storage_1.leggi)('profilo', null),
     checks: (0, storage_1.leggi)('checks', []),
+    test: (0, storage_1.leggi)('test', []),
 };
-const CHIAVI_EXTRA = ['personali', 'circuiti', 'profilo', 'checks'];
+const CHIAVI_EXTRA = ['personali', 'circuiti', 'profilo', 'checks', 'test'];
 const listeners = new Set();
 function set(patch) {
     stato = { ...stato, ...patch };
@@ -20454,13 +20832,13 @@ const eliminaSessione = (id) => set({ sessioni: stato.sessioni.filter(x => x.id 
 exports.eliminaSessione = eliminaSessione;
 /* ── Backup ── */
 function esportaDati() {
-    return JSON.stringify({ app: 'FitToPlay', versione: 2, data: new Date().toISOString(), schede: stato.schede, sessioni: stato.sessioni, schedaAttivaId: stato.schedaAttivaId, piano: stato.piano, personali: stato.personali, circuiti: stato.circuiti, profilo: stato.profilo, checks: stato.checks }, null, 1);
+    return JSON.stringify({ app: 'FitToPlay', versione: 2, data: new Date().toISOString(), schede: stato.schede, sessioni: stato.sessioni, schedaAttivaId: stato.schedaAttivaId, piano: stato.piano, personali: stato.personali, circuiti: stato.circuiti, profilo: stato.profilo, checks: stato.checks, test: stato.test }, null, 1);
 }
 function importaDati(json) {
     const d = JSON.parse(json);
     if (d?.app !== 'FitToPlay' || !Array.isArray(d.schede) || !Array.isArray(d.sessioni))
         throw new Error('File non valido');
-    set({ schede: d.schede, sessioni: d.sessioni, schedaAttivaId: d.schedaAttivaId ?? null, piano: d.piano ?? null, personali: d.personali ?? stato.personali, circuiti: d.circuiti ?? stato.circuiti, profilo: d.profilo ?? stato.profilo, checks: d.checks ?? stato.checks });
+    set({ schede: d.schede, sessioni: d.sessioni, schedaAttivaId: d.schedaAttivaId ?? null, piano: d.piano ?? null, personali: d.personali ?? stato.personali, circuiti: d.circuiti ?? stato.circuiti, profilo: d.profilo ?? stato.profilo, checks: d.checks ?? stato.checks, test: d.test ?? stato.test });
 }
 
 };
@@ -20602,7 +20980,7 @@ function Storico() {
     const file = (0, react_1.useRef)(null);
     const [msg, setMsg] = (0, react_1.useState)('');
     const esporta = async () => { await require("../lib/backup").scaricaBackup(true); setMsg('Backup scaricato (con le foto del check).'); };
-    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-indietro", onClick: () => (0, router_1.vai)('allenamento'), children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaIndietro, {}), " Allenati"] }), (0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Storico" }), (0, jsx_runtime_1.jsxs)("h1", { children: ["I tuoi allenamenti", (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] })] }), sessioni.length === 0 ? (0, jsx_runtime_1.jsx)("p", { className: "vuoto", children: "Nessun allenamento registrato." }) :
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Storico" }), (0, jsx_runtime_1.jsxs)("h1", { children: ["I tuoi allenamenti", (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] })] }), sessioni.length === 0 ? (0, jsx_runtime_1.jsx)("p", { className: "vuoto", children: "Nessun allenamento registrato." }) :
                 (0, jsx_runtime_1.jsx)("ul", { className: "lista", children: sessioni.map((s, i) => (0, jsx_runtime_1.jsx)("li", { className: "anim", style: { ['--i']: Math.min(i, 10) }, children: (0, jsx_runtime_1.jsx)(CardSessione, { s: s }) }, s.id)) }), (0, jsx_runtime_1.jsxs)("section", { className: "blocco backup", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Backup dei dati" }), (0, jsx_runtime_1.jsx)("p", { className: "card-meta", children: "I dati sono salvati solo su questo dispositivo. Esporta un backup ogni tanto, o per spostarli su un altro telefono." }), (0, jsx_runtime_1.jsxs)("div", { className: "riga-bottoni", children: [(0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-secondario", onClick: esporta, children: "Esporta backup" }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-secondario", onClick: () => file.current?.click(), children: "Importa backup" })] }), (0, jsx_runtime_1.jsx)("input", { ref: file, type: "file", accept: "application/json,.json", hidden: true, onChange: async (ev) => {
                             const f = ev.target.files?.[0];
                             if (!f)
@@ -20622,17 +21000,49 @@ function DettaglioSessione({ id }) {
     const [conf, setConf] = (0, react_1.useState)(false);
     const s = sessioni.find(x => x.id === id);
     if (!s)
-        return (0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-indietro", onClick: () => (0, router_1.vai)('allenamento'), children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaIndietro, {}), " Allenati"] }), (0, jsx_runtime_1.jsx)("p", { className: "vuoto", children: "Allenamento non trovato." })] });
+        return (0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-indietro", onClick: () => (0, router_1.vai)('allenamento/storico'), children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaIndietro, {}), " Storico"] }), (0, jsx_runtime_1.jsx)("p", { className: "vuoto", children: "Allenamento non trovato." })] });
     const scheda = schede.find(x => x.id === s.schedaId);
     const esiti = scheda ? (0, sessioni_1.esitoProgressione)(s, scheda, sessioni) : [];
     const dur = s.fine ? new Date(s.fine).getTime() - new Date(s.inizio).getTime() : 0;
     const recente = s.fine && Date.now() - new Date(s.fine).getTime() < 10 * 60000;
-    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-indietro", onClick: () => (0, router_1.vai)('allenamento'), children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaIndietro, {}), " Allenati"] }), recente && (0, jsx_runtime_1.jsxs)("div", { className: "bravo anim", children: [(0, jsx_runtime_1.jsx)("span", { children: "\uD83D\uDD25" }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: "Allenamento completato!" }), (0, jsx_runtime_1.jsx)("p", { children: "Ottimo lavoro, ecco il riepilogo." })] })] }), (0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: (0, util_1.fmtData)(s.inizio, true) }), (0, jsx_runtime_1.jsx)("h1", { className: "h1-medio", children: s.titolo })] }), (0, jsx_runtime_1.jsxs)("div", { className: "stats-card", children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: (0, util_1.fmtDurata)(dur) }), (0, jsx_runtime_1.jsx)("span", { children: "durata" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: (0, sessioni_1.serieFatte)(s) }), (0, jsx_runtime_1.jsx)("span", { children: "serie" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: (0, util_1.fmtKg)((0, sessioni_1.volume)(s)) }), (0, jsx_runtime_1.jsx)("span", { children: "kg volume" })] })] }), esiti.length > 0 && ((0, jsx_runtime_1.jsxs)("section", { className: "blocco anim", children: [(0, jsx_runtime_1.jsxs)("h2", { children: ["Progressione \u00B7 settimana ", s.settimana + 1] }), (0, jsx_runtime_1.jsx)("ul", { className: "esiti", children: esiti.map(x => ((0, jsx_runtime_1.jsxs)("li", { children: [(0, jsx_runtime_1.jsx)("span", { className: "ellissi", children: x.esercizio?.nome }), (0, jsx_runtime_1.jsxs)("span", { className: 'esito' + (x.avanza ? ' su' : ''), children: [x.avanza ? '↑ ' : '= ', x.dopo] })] }, x.voce.uid))) }), (0, jsx_runtime_1.jsx)("p", { className: "card-meta", children: "Il target sale quando completi tutte le serie previste in settimana. Se resta uguale, riprova la settimana prossima." })] })), s.voci.map(v => {
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-indietro", onClick: () => (0, router_1.vai)('allenamento/storico'), children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaIndietro, {}), " Storico"] }), recente && (0, jsx_runtime_1.jsxs)("div", { className: "bravo anim", children: [(0, jsx_runtime_1.jsx)("span", { children: "\uD83D\uDD25" }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: "Allenamento completato!" }), (0, jsx_runtime_1.jsx)("p", { children: "Ottimo lavoro, ecco il riepilogo." })] })] }), (0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: (0, util_1.fmtData)(s.inizio, true) }), (0, jsx_runtime_1.jsx)("h1", { className: "h1-medio", children: s.titolo })] }), (0, jsx_runtime_1.jsxs)("div", { className: "stats-card", children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: (0, util_1.fmtDurata)(dur) }), (0, jsx_runtime_1.jsx)("span", { children: "durata" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: (0, sessioni_1.serieFatte)(s) }), (0, jsx_runtime_1.jsx)("span", { children: "serie" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: (0, util_1.fmtKg)((0, sessioni_1.volume)(s)) }), (0, jsx_runtime_1.jsx)("span", { children: "kg volume" })] })] }), esiti.length > 0 && ((0, jsx_runtime_1.jsxs)("section", { className: "blocco anim", children: [(0, jsx_runtime_1.jsxs)("h2", { children: ["Progressione \u00B7 settimana ", s.settimana + 1] }), (0, jsx_runtime_1.jsx)("ul", { className: "esiti", children: esiti.map(x => ((0, jsx_runtime_1.jsxs)("li", { children: [(0, jsx_runtime_1.jsx)("span", { className: "ellissi", children: x.esercizio?.nome }), (0, jsx_runtime_1.jsxs)("span", { className: 'esito' + (x.avanza ? ' su' : ''), children: [x.avanza ? '↑ ' : '= ', x.dopo] })] }, x.voce.uid))) }), (0, jsx_runtime_1.jsx)("p", { className: "card-meta", children: "Il target sale quando completi tutte le serie previste in settimana. Se resta uguale, riprova la settimana prossima." })] })), s.voci.map(v => {
                 const e = (0, progressione_1.esercizioDi)(v.esercizioId);
                 return ((0, jsx_runtime_1.jsxs)("section", { className: "blocco", children: [(0, jsx_runtime_1.jsxs)("div", { className: "riga-titolo-blocco", children: [e && (0, jsx_runtime_1.jsx)("span", { className: 'avatar piccolo g-' + e.gruppo.toLowerCase(), children: (0, jsx_runtime_1.jsx)(Icone_1.IconaGruppo, { gruppo: e.gruppo, size: 18 }) }), (0, jsx_runtime_1.jsx)("h2", { className: "ellissi", children: e?.nome ?? v.esercizioId })] }), (0, jsx_runtime_1.jsxs)("p", { className: "card-meta", children: [(0, sessioni_1.riassuntoSerie)(v.serie, v.esercizioId), v.rpe ? ` · RPE ${v.rpe}` : ''] })] }, v.uid));
             }), s.note && (0, jsx_runtime_1.jsxs)("section", { className: "blocco", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Note" }), (0, jsx_runtime_1.jsx)("p", { children: s.note })] }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-link-pericolo", onClick: () => setConf(true), children: "Elimina allenamento" }), conf && (0, jsx_runtime_1.jsx)(Foglio_1.Conferma, { testo: "Eliminare questo allenamento? Influir\u00E0 anche sul calcolo delle progressioni.", ok: "Elimina", pericolo: true, onOk: () => { (0, store_1.eliminaSessione)(s.id); (0, router_1.vai)('allenamento'); }, onAnnulla: () => setConf(false) })] }));
 }
 
+};
+defs["@/pages/Blocchi"]=function(module,exports,require){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Blocchi = Blocchi;
+const jsx_runtime_1 = require("react/jsx-runtime");
+// Libreria di superserie e circuiti: consultali e aggiungili a una scheda
+const react_1 = require("react");
+const store_1 = require("../lib/store");
+const circuiti_1 = require("../data/circuiti");
+const CreaBlocco_1 = require("../components/CreaBlocco");
+const adatta_1 = require("../lib/adatta");
+const progressione_1 = require("../lib/progressione");
+const router_1 = require("../lib/router");
+const Foglio_1 = require("../components/Foglio");
+const Icone_1 = require("../components/Icone");
+const unita = (id) => { const e = (0, progressione_1.esercizioDi)(id); return (e === null || e === void 0 ? void 0 : e.tracking) === 'tempo' ? 'sec' : (e === null || e === void 0 ? void 0 : e.tracking) === 'distanza' ? 'm' : 'rip'; };
+function Blocchi() {
+    const { circuiti, schede } = (0, store_1.useStore)();
+    const [cat, setCat] = (0, react_1.useState)('Tutti');
+    const [scelto, setScelto] = (0, react_1.useState)(null);
+    const [msg, setMsg] = (0, react_1.useState)('');
+    const tutti = [...circuiti.map((c) => ({ ...c, categoria: 'I miei' })), ...circuiti_1.BLOCCHI_PRONTI];
+    const lista = tutti.filter(b => cat === 'Tutti' || b.categoria === cat);
+    const aggiungi = (s, gid) => {
+        const voci = (0, CreaBlocco_1.vociDaModello)(scelto, s.obiettivo);
+        (0, store_1.salvaScheda)({ ...s, giorni: s.giorni.map((g) => (g.id === gid ? { ...g, voci: [...g.voci, ...voci] } : g)) });
+        setMsg(`"${scelto.nome}" aggiunto a ${s.nome}`);
+        setScelto(null);
+    };
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Superserie e circuiti" }), (0, jsx_runtime_1.jsxs)("h1", { children: ["Blocchi", (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] })] }), (0, jsx_runtime_1.jsx)("p", { className: "card-meta descr-scheda", children: "Pi\u00F9 esercizi uno dopo l'altro: risparmi tempo e alleni anche la resistenza. Tocca un blocco per aggiungerlo a una scheda. Per crearne uno tuo, apri una scheda e usa \"+ Superserie / circuito\"." }), msg && (0, jsx_runtime_1.jsxs)("p", { className: "msg", role: "status", children: ["\u2713 ", msg] }), (0, jsx_runtime_1.jsx)("div", { className: "chips", children: ['Tutti', ...(circuiti.length ? ['I miei'] : []), ...circuiti_1.CATEGORIE_BLOCCHI].map(c => (0, jsx_runtime_1.jsx)("button", { type: "button", className: 'chip' + (cat === c ? ' attiva' : ''), onClick: () => setCat(c), children: c }, c)) }), (0, jsx_runtime_1.jsx)("ul", { className: "lista", children: lista.map((m) => (0, jsx_runtime_1.jsxs)("li", { className: "card-blocco", children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", className: "cb-main", onClick: () => { setMsg(''); setScelto(m); }, children: [(0, jsx_runtime_1.jsxs)("span", { className: "cb-testa", children: [(0, jsx_runtime_1.jsx)("span", { className: "etichetta-inline", children: adatta_1.NOMI_BLOCCO[m.tipo] }), (0, jsx_runtime_1.jsx)("strong", { children: m.nome })] }), (0, jsx_runtime_1.jsxs)("span", { className: "card-meta", children: [m.categoria, " \u00B7 ", m.giri, " giri \u00B7 ", m.recGiro, "s a fine giro"] }), m.descr && (0, jsx_runtime_1.jsx)("span", { className: "cb-descr", children: m.descr }), (0, jsx_runtime_1.jsx)("ol", { className: "cb-esercizi", children: m.esercizi.map((x, i) => { var _a, _b; return (0, jsx_runtime_1.jsxs)("li", { children: [(0, jsx_runtime_1.jsx)("span", { children: (_b = (_a = (0, progressione_1.esercizioDi)(x.id)) === null || _a === void 0 ? void 0 : _a.nome) !== null && _b !== void 0 ? _b : '—' }), (0, jsx_runtime_1.jsxs)("em", { children: [x.reps, " ", unita(x.id)] })] }, i); }) })] }), m.categoria === 'I miei' && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-icona", "aria-label": 'Elimina ' + m.nome, onClick: () => (0, store_1.setStato)({ circuiti: (0, store_1.getStato)().circuiti.filter((x) => x.id !== m.id) }), children: (0, jsx_runtime_1.jsx)(Icone_1.IconaX, { size: 16 }) })] }, m.id)) }), scelto && (0, jsx_runtime_1.jsx)(Foglio_1.Foglio, { titolo: 'Aggiungi: ' + scelto.nome, onChiudi: () => setScelto(null), children: schede.length === 0 ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("p", { className: "vuoto", children: "Non hai ancora schede." }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-primario", onClick: () => (0, router_1.vai)('schede'), children: "Vai alle schede" })] }) :
+                    schede.map((s) => (0, jsx_runtime_1.jsxs)("div", { className: "scelta-scheda", children: [(0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: s.nome }), (0, jsx_runtime_1.jsx)("div", { className: "chips wrap", children: s.giorni.map((g) => (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "chip", onClick: () => aggiungi(s, g.id), children: ["+ ", g.nome] }, g.id)) })] }, s.id)) })] }));
+}
 };
 defs["@/pages/Check"]=function(module,exports,require){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -20683,7 +21093,7 @@ function ElencoCheck() {
     const { profilo } = (0, store_1.useStore)();
     const pc = (0, profilo_1.prossimoCheck)(checks, (_a = profilo === null || profilo === void 0 ? void 0 : profilo.checkOgni) !== null && _a !== void 0 ? _a : 4);
     const lista = [...checks].reverse();
-    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-indietro", onClick: () => (0, router_1.vai)('profilo'), children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaIndietro, {}), " Profilo"] }), (0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Progressi" }), (0, jsx_runtime_1.jsxs)("h1", { children: ["Check fisico", (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] })] }), (0, jsx_runtime_1.jsxs)("section", { className: "hero-home", children: [(0, jsx_runtime_1.jsx)("div", { className: "hero-glow", "aria-hidden": true }), (0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: checks.length ? (pc.scaduto ? 'È il momento del check' : `Prossimo check tra ${pc.giorni} ${pc.giorni === 1 ? 'giorno' : 'giorni'}`) : 'Il punto di partenza' }), (0, jsx_runtime_1.jsx)("h1", { className: "h1-medio", children: checks.length ? (pc.scaduto ? 'Foto, peso e misure: 5 minuti.' : `Il ${(0, util_1.fmtDataBreve)(pc.data)}`) : 'Fai il primo check e guarda i progressi nel tempo.' }), (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-primario", onClick: () => (0, router_1.vai)('check/nuovo'), children: ["Nuovo check ", (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] })] }), checks.length >= 2 && (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-cta", onClick: () => (0, router_1.vai)('check/confronto'), children: [(0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: "Confronta e analizza" }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta", children: "Foto prima/dopo, misure e forza a confronto" })] }), (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] }), (0, jsx_runtime_1.jsx)("h2", { className: "titolo-sezione", children: "I tuoi check" }), lista.length === 0 ? (0, jsx_runtime_1.jsx)("p", { className: "vuoto", children: "Ancora nessun check." }) :
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Progressi" }), (0, jsx_runtime_1.jsxs)("h1", { children: ["Check fisico", (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] })] }), (0, jsx_runtime_1.jsxs)("section", { className: "hero-home", children: [(0, jsx_runtime_1.jsx)("div", { className: "hero-glow", "aria-hidden": true }), (0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: checks.length ? (pc.scaduto ? 'È il momento del check' : `Prossimo check tra ${pc.giorni} ${pc.giorni === 1 ? 'giorno' : 'giorni'}`) : 'Il punto di partenza' }), (0, jsx_runtime_1.jsx)("h1", { className: "h1-medio", children: checks.length ? (pc.scaduto ? 'Foto, peso e misure: 5 minuti.' : `Il ${(0, util_1.fmtDataBreve)(pc.data)}`) : 'Fai il primo check e guarda i progressi nel tempo.' }), (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-primario", onClick: () => (0, router_1.vai)('check/nuovo'), children: ["Nuovo check ", (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] })] }), checks.length >= 2 && (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-cta", onClick: () => (0, router_1.vai)('check/confronto'), children: [(0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: "Confronta e analizza" }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta", children: "Foto prima/dopo, misure e forza a confronto" })] }), (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] }), (0, jsx_runtime_1.jsx)("h2", { className: "titolo-sezione", children: "I tuoi check" }), lista.length === 0 ? (0, jsx_runtime_1.jsx)("p", { className: "vuoto", children: "Ancora nessun check." }) :
                 (0, jsx_runtime_1.jsx)("ul", { className: "lista", children: lista.map(c => {
                         var _a, _b, _c;
                         return ((0, jsx_runtime_1.jsx)("li", { children: (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-check", onClick: () => (0, router_1.vai)('check/modifica/' + c.id), children: [(0, jsx_runtime_1.jsx)("span", { className: "cc-foto", children: (0, jsx_runtime_1.jsx)(Miniatura, { fotoId: (_a = c.foto) === null || _a === void 0 ? void 0 : _a.fronte, alt: 'Foto ' + (0, util_1.fmtData)(c.data) }) }), (0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: (0, util_1.fmtData)(c.data) }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta", children: [c.peso ? c.peso.toLocaleString('it-IT') + ' kg' : '', ((_b = c.misure) === null || _b === void 0 ? void 0 : _b.vita) ? 'vita ' + c.misure.vita + ' cm' : '', Object.values((_c = c.foto) !== null && _c !== void 0 ? _c : {}).filter(Boolean).length + ' foto'].filter(Boolean).join(' · ') })] }), (0, jsx_runtime_1.jsx)("span", { className: "chevron", "aria-hidden": true, children: "\u203A" })] }) }, c.id));
@@ -20865,63 +21275,6 @@ function StoricoEsercizio({ id, sessioni, carico }) {
 }
 
 };
-defs["@/pages/Home"]=function(module,exports,require){"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Home = Home;
-const jsx_runtime_1 = require("react/jsx-runtime");
-const esercizi_1 = require("../data/esercizi");
-const sport_1 = require("../data/sport");
-const router_1 = require("../lib/router");
-const storage_1 = require("../lib/storage");
-const store_1 = require("../lib/store");
-const progressione_1 = require("../lib/progressione");
-const periodizzazione_1 = require("../lib/periodizzazione");
-const util_1 = require("../lib/util");
-const sessioni_1 = require("../lib/sessioni");
-const Logo_1 = require("../components/Logo");
-const Icone_1 = require("../components/Icone");
-const Badge_1 = require("../components/Badge");
-const HomeExtra_1 = require("../components/HomeExtra");
-const FRASI = [
-    'La partita si prepara in palestra.',
-    'Allenati per il tuo sport, non per lo specchio.',
-    'Forte in sala pesi, decisivo in campo.',
-    'Ogni serie ti avvicina al tuo picco di forma.',
-    'Salta più in alto. Arriva prima. Dura di più.',
-    'Il lavoro di oggi è il vantaggio di domani.',
-    'Prepara il corpo, il gioco farà il resto.',
-];
-function giornoDellAnno(d = new Date()) {
-    return Math.floor((d.getTime() - new Date(d.getFullYear(), 0, 0).getTime()) / 86400000);
-}
-function saluto() {
-    const h = new Date().getHours();
-    if (h < 5)
-        return 'Ancora sveglio?';
-    if (h < 13)
-        return 'Buongiorno';
-    if (h < 18)
-        return 'Buon pomeriggio';
-    return 'Buonasera';
-}
-function Home() {
-    const g = giornoDellAnno();
-    const frase = FRASI[g % FRASI.length];
-    const delGiorno = esercizi_1.ESERCIZI[(g * 7) % esercizi_1.ESERCIZI.length];
-    const apriGruppo = (gr) => { (0, storage_1.scrivi)('lib.gruppo', gr); (0, router_1.vai)('esercizi'); };
-    const { sessioni, schede, schedaAttivaId, inCorso, piano } = (0, store_1.useStore)();
-    const scheda = schede.find(x => x.id === schedaAttivaId);
-    const prossimo = scheda ? (0, progressione_1.prossimoGiorno)(scheda, sessioni) : null;
-    const inizioSett = (0, util_1.lunedi)(new Date()).getTime();
-    const questaSett = sessioni.filter(x => new Date(x.inizio).getTime() >= inizioSett);
-    const haDati = sessioni.length > 0;
-    const sport = piano ? { ...(0, sport_1.sportDi)(piano.sportId), ...(piano.nome ? { nome: piano.nome, emoji: piano.emoji } : {}) } : null;
-    const corr = piano ? (0, periodizzazione_1.bloccoCorrente)(piano) : null;
-    const bloccoSenzaScheda = piano && corr?.blocco && corr.stato === 'in-corso' && !schede.some(s => s.id === piano.schedeBlocco[corr.blocco.id]);
-    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina home", children: [(0, jsx_runtime_1.jsxs)("header", { className: "home-top", children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)(Logo_1.LogoMark, { size: 34 }), (0, jsx_runtime_1.jsx)(Logo_1.Wordmark, {})] }), (0, jsx_runtime_1.jsx)(HomeExtra_1.BottoneProfilo, {})] }), (0, jsx_runtime_1.jsxs)("section", { className: "hero-home", children: [(0, jsx_runtime_1.jsx)("div", { className: "hero-glow", "aria-hidden": true }), (0, jsx_runtime_1.jsxs)("p", { className: "eyebrow", children: [saluto(), ", ", (0, store_1.getStato)().profilo?.nome?.trim() || "atleta"] }), (0, jsx_runtime_1.jsx)("h1", { children: frase }), inCorso ? ((0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-primario", onClick: () => (0, router_1.vai)('allenamento'), children: ["Riprendi allenamento ", (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] })) : scheda && prossimo ? ((0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-primario", onClick: () => (0, router_1.vai)('allenamento'), children: ["Allenati: ", prossimo.nome, " ", (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] })) : ((0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-primario", onClick: () => (0, router_1.vai)(piano ? 'sport' : 'schede'), children: [piano ? 'Genera la scheda del blocco' : 'Scegli la tua scheda', " ", (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] })), haDati ? ((0, jsx_runtime_1.jsxs)("div", { className: "stats", children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: questaSett.length }), (0, jsx_runtime_1.jsx)("span", { children: "questa settimana" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: sessioni.length }), (0, jsx_runtime_1.jsx)("span", { children: "allenamenti" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: sessioni.reduce((t, x) => t + (0, sessioni_1.serieFatte)(x), 0) }), (0, jsx_runtime_1.jsx)("span", { children: "serie totali" })] })] })) : ((0, jsx_runtime_1.jsxs)("div", { className: "stats", children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: esercizi_1.ESERCIZI.length }), (0, jsx_runtime_1.jsx)("span", { children: "esercizi" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: "8" }), (0, jsx_runtime_1.jsx)("span", { children: "programmi" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: "16" }), (0, jsx_runtime_1.jsx)("span", { children: "sport" })] })] }))] }), (0, jsx_runtime_1.jsx)(HomeExtra_1.HomeExtra, {}), piano && sport && corr?.blocco ? ((0, jsx_runtime_1.jsxs)("button", { type: "button", className: 'card-sport-home anim f-sfondo-' + corr.blocco.fase, onClick: () => (0, router_1.vai)('sport'), children: [(0, jsx_runtime_1.jsx)("span", { className: "emoji-grande", "aria-hidden": true, children: sport.emoji }), (0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsxs)("span", { className: "eyebrow piccolo chiaro", children: [sport.nome, " \u00B7 ", corr.stato === 'in-corso' ? `settimana ${corr.settimana}/${corr.blocco.settimane}` : corr.stato === 'futuro' ? 'in partenza' : 'concluso'] }), (0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: (0, jsx_runtime_1.jsx)("span", { className: "ellissi", children: corr.blocco.nome }) }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta chiaro", children: bloccoSenzaScheda ? '⚡ Nuovo blocco: genera la scheda' : (0, periodizzazione_1.infoFase)(corr.blocco.fase, sport.tipo).descr.split('.')[0] + '.' })] }), (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] })) : ((0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-cta anim", onClick: () => (0, router_1.vai)('sport'), children: [(0, jsx_runtime_1.jsx)("span", { className: "rm-icona", children: (0, jsx_runtime_1.jsx)(Icone_1.IconaTrofeo, { size: 22 }) }), (0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: "Crea il piano per il tuo sport" }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta", children: "Blocchi di forza, potenza e mantenimento sulla tua stagione" })] }), (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] })), scheda && ((0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-cta anim", onClick: () => (0, router_1.vai)('schede/' + scheda.id), children: [(0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsxs)("span", { className: "eyebrow piccolo", children: ["Scheda attiva \u00B7 settimana ", (0, progressione_1.settimanaCorrente)(scheda)] }), (0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: (0, jsx_runtime_1.jsx)("span", { className: "ellissi", children: scheda.nome }) }), (0, jsx_runtime_1.jsxs)("span", { className: "card-meta", children: [scheda.giorni.length, " giorni \u00B7 prossimo: ", prossimo?.nome ?? '–'] })] }), (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] })), (0, jsx_runtime_1.jsx)("h2", { className: "titolo-sezione", children: "Esercizio del giorno" }), (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-giorno anim", onClick: () => (0, router_1.vai)('esercizi/' + delGiorno.id), children: [(0, jsx_runtime_1.jsx)("div", { className: 'avatar grande g-' + delGiorno.gruppo.toLowerCase(), children: (0, jsx_runtime_1.jsx)(Icone_1.IconaGruppo, { gruppo: delGiorno.gruppo, size: 30 }) }), (0, jsx_runtime_1.jsxs)("div", { className: "card-testo", children: [(0, jsx_runtime_1.jsxs)("span", { className: "eyebrow piccolo", children: [delGiorno.gruppo, " \u00B7 ", delGiorno.livello] }), (0, jsx_runtime_1.jsx)("div", { className: "card-titolo", children: delGiorno.nome }), (0, jsx_runtime_1.jsx)("div", { className: "badges", children: delGiorno.qualita.map(q => (0, jsx_runtime_1.jsx)(Badge_1.BadgeQualita, { q: q }, q)) })] }), (0, jsx_runtime_1.jsx)("span", { className: "chevron", "aria-hidden": true, children: "\u203A" })] }), (0, jsx_runtime_1.jsx)("h2", { className: "titolo-sezione", children: "Allena per gruppo" }), (0, jsx_runtime_1.jsx)("div", { className: "griglia-gruppi", children: esercizi_1.GRUPPI.map((gr, i) => ((0, jsx_runtime_1.jsxs)("button", { type: "button", className: "tile-gruppo anim", style: { ['--i']: i }, onClick: () => apriGruppo(gr), children: [(0, jsx_runtime_1.jsx)("span", { className: 'tile-icona g-' + gr.toLowerCase(), children: (0, jsx_runtime_1.jsx)(Icone_1.IconaGruppo, { gruppo: gr, size: 22 }) }), (0, jsx_runtime_1.jsx)("span", { className: "tile-nome", children: gr }), (0, jsx_runtime_1.jsx)("span", { className: "tile-num", children: esercizi_1.ESERCIZI.filter(e => e.gruppo === gr).length })] }, gr))) })] }));
-}
-
-};
 defs["@/pages/Libreria"]=function(module,exports,require){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Libreria = Libreria;
@@ -20948,7 +21301,7 @@ function Libreria() {
             (!q || normalizza([e.nome, ...e.primari, ...e.secondari, ...e.varianti].join(' ')).includes(q)));
     }, [testo, gruppo, attrezzo, soloPreferiti, preferiti, (0, store_1.useStore)().personali]);
     const filtriAttivi = gruppo !== 'Tutti' || attrezzo !== 'Tutti' || soloPreferiti || testo !== '';
-    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Libreria" }), (0, jsx_runtime_1.jsxs)("h1", { children: ["Esercizi", (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "chip crea-es", onClick: () => (0, router_1.vai)("esercizi/nuovo"), children: "+ Crea esercizio" })] }), (0, jsx_runtime_1.jsxs)("div", { className: "cerca", children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaCerca, {}), (0, jsx_runtime_1.jsx)("input", { type: "search", placeholder: "Cerca esercizio o muscolo\u2026", value: testo, onChange: ev => setTesto(ev.target.value), "aria-label": "Cerca esercizio" }), testo && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-icona", "aria-label": "Cancella ricerca", onClick: () => setTesto(''), children: (0, jsx_runtime_1.jsx)(Icone_1.IconaX, {}) })] }), (0, jsx_runtime_1.jsx)("div", { className: "chips", role: "tablist", "aria-label": "Gruppo muscolare", children: ['Tutti', ...esercizi_1.GRUPPI].map(g => ((0, jsx_runtime_1.jsx)("button", { type: "button", role: "tab", "aria-selected": gruppo === g, className: 'chip' + (gruppo === g ? ' attiva' : ''), onClick: () => setGruppo(g), children: g }, g))) }), (0, jsx_runtime_1.jsxs)("div", { className: "riga-filtri", children: [(0, jsx_runtime_1.jsxs)("label", { className: "select", children: [(0, jsx_runtime_1.jsx)("span", { className: "sr-only", children: "Attrezzo" }), (0, jsx_runtime_1.jsxs)("select", { value: attrezzo, onChange: ev => setAttrezzo(ev.target.value), children: [(0, jsx_runtime_1.jsx)("option", { value: "Tutti", children: "Tutti gli attrezzi" }), esercizi_1.ATTREZZI.map(a => (0, jsx_runtime_1.jsx)("option", { value: a, children: a }, a))] })] }), (0, jsx_runtime_1.jsxs)("button", { type: "button", className: 'chip' + (soloPreferiti ? ' attiva' : ''), "aria-pressed": soloPreferiti, onClick: () => setSoloPreferiti(!soloPreferiti), children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaStella, { size: 16, piena: soloPreferiti }), " Preferiti"] })] }), (0, jsx_runtime_1.jsxs)("div", { className: "conteggio", "aria-live": "polite", children: [(0, jsx_runtime_1.jsxs)("span", { children: [(0, jsx_runtime_1.jsx)("strong", { children: risultati.length }), " ", risultati.length === 1 ? 'esercizio' : 'esercizi'] }), filtriAttivi && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "link", onClick: () => { setTesto(''); setGruppo('Tutti'); setAttrezzo('Tutti'); setSoloPreferiti(false); }, children: "Azzera filtri" })] }), risultati.length === 0 ? ((0, jsx_runtime_1.jsxs)("div", { className: "vuoto", children: ["Nessun esercizio trovato.", (0, jsx_runtime_1.jsx)("br", {}), "Prova a cambiare i filtri."] })) : ((0, jsx_runtime_1.jsx)("ul", { className: "lista", children: risultati.map((e, i) => ((0, jsx_runtime_1.jsx)("li", { className: "anim", style: { ['--i']: Math.min(i, 12) }, children: (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-esercizio", onClick: () => (0, router_1.vai)('esercizi/' + e.id), children: [(0, jsx_runtime_1.jsx)("div", { className: 'avatar g-' + e.gruppo.toLowerCase(), children: (0, jsx_runtime_1.jsx)(Icone_1.IconaGruppo, { gruppo: e.gruppo, size: 24 }) }), (0, jsx_runtime_1.jsxs)("div", { className: "card-testo", children: [(0, jsx_runtime_1.jsxs)("div", { className: "card-titolo", children: [(0, jsx_runtime_1.jsx)("span", { className: "ellissi", children: e.nome }), isPreferito(e.id) && (0, jsx_runtime_1.jsx)("span", { className: "stella-mini", children: (0, jsx_runtime_1.jsx)(Icone_1.IconaStella, { size: 14, piena: true }) })] }), (0, jsx_runtime_1.jsxs)("div", { className: "card-meta", children: [e.primari.join(', '), " \u00B7 ", e.attrezzo] }), (0, jsx_runtime_1.jsx)("div", { className: "badges", children: e.qualita.slice(0, 3).map(q => (0, jsx_runtime_1.jsx)(Badge_1.BadgeQualita, { q: q }, q)) })] }), (0, jsx_runtime_1.jsx)("span", { className: "chevron", "aria-hidden": true, children: "\u203A" })] }) }, e.id))) }))] }));
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-indietro", onClick: () => (0, router_1.vai)("tu"), children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaIndietro, {}), " Tu"] }), (0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Libreria" }), (0, jsx_runtime_1.jsxs)("h1", { children: ["Esercizi", (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "chip crea-es", onClick: () => (0, router_1.vai)("esercizi/nuovo"), children: "+ Crea esercizio" })] }), (0, jsx_runtime_1.jsxs)("div", { className: "cerca", children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaCerca, {}), (0, jsx_runtime_1.jsx)("input", { type: "search", placeholder: "Cerca esercizio o muscolo\u2026", value: testo, onChange: ev => setTesto(ev.target.value), "aria-label": "Cerca esercizio" }), testo && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-icona", "aria-label": "Cancella ricerca", onClick: () => setTesto(''), children: (0, jsx_runtime_1.jsx)(Icone_1.IconaX, {}) })] }), (0, jsx_runtime_1.jsx)("div", { className: "chips", role: "tablist", "aria-label": "Gruppo muscolare", children: ['Tutti', ...esercizi_1.GRUPPI].map(g => ((0, jsx_runtime_1.jsx)("button", { type: "button", role: "tab", "aria-selected": gruppo === g, className: 'chip' + (gruppo === g ? ' attiva' : ''), onClick: () => setGruppo(g), children: g }, g))) }), (0, jsx_runtime_1.jsxs)("div", { className: "riga-filtri", children: [(0, jsx_runtime_1.jsxs)("label", { className: "select", children: [(0, jsx_runtime_1.jsx)("span", { className: "sr-only", children: "Attrezzo" }), (0, jsx_runtime_1.jsxs)("select", { value: attrezzo, onChange: ev => setAttrezzo(ev.target.value), children: [(0, jsx_runtime_1.jsx)("option", { value: "Tutti", children: "Tutti gli attrezzi" }), esercizi_1.ATTREZZI.map(a => (0, jsx_runtime_1.jsx)("option", { value: a, children: a }, a))] })] }), (0, jsx_runtime_1.jsxs)("button", { type: "button", className: 'chip' + (soloPreferiti ? ' attiva' : ''), "aria-pressed": soloPreferiti, onClick: () => setSoloPreferiti(!soloPreferiti), children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaStella, { size: 16, piena: soloPreferiti }), " Preferiti"] })] }), (0, jsx_runtime_1.jsxs)("div", { className: "conteggio", "aria-live": "polite", children: [(0, jsx_runtime_1.jsxs)("span", { children: [(0, jsx_runtime_1.jsx)("strong", { children: risultati.length }), " ", risultati.length === 1 ? 'esercizio' : 'esercizi'] }), filtriAttivi && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "link", onClick: () => { setTesto(''); setGruppo('Tutti'); setAttrezzo('Tutti'); setSoloPreferiti(false); }, children: "Azzera filtri" })] }), risultati.length === 0 ? ((0, jsx_runtime_1.jsxs)("div", { className: "vuoto", children: ["Nessun esercizio trovato.", (0, jsx_runtime_1.jsx)("br", {}), "Prova a cambiare i filtri."] })) : ((0, jsx_runtime_1.jsx)("ul", { className: "lista", children: risultati.map((e, i) => ((0, jsx_runtime_1.jsx)("li", { className: "anim", style: { ['--i']: Math.min(i, 12) }, children: (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-esercizio", onClick: () => (0, router_1.vai)('esercizi/' + e.id), children: [(0, jsx_runtime_1.jsx)("div", { className: 'avatar g-' + e.gruppo.toLowerCase(), children: (0, jsx_runtime_1.jsx)(Icone_1.IconaGruppo, { gruppo: e.gruppo, size: 24 }) }), (0, jsx_runtime_1.jsxs)("div", { className: "card-testo", children: [(0, jsx_runtime_1.jsxs)("div", { className: "card-titolo", children: [(0, jsx_runtime_1.jsx)("span", { className: "ellissi", children: e.nome }), isPreferito(e.id) && (0, jsx_runtime_1.jsx)("span", { className: "stella-mini", children: (0, jsx_runtime_1.jsx)(Icone_1.IconaStella, { size: 14, piena: true }) })] }), (0, jsx_runtime_1.jsxs)("div", { className: "card-meta", children: [e.primari.join(', '), " \u00B7 ", e.attrezzo] }), (0, jsx_runtime_1.jsx)("div", { className: "badges", children: e.qualita.slice(0, 3).map(q => (0, jsx_runtime_1.jsx)(Badge_1.BadgeQualita, { q: q }, q)) })] }), (0, jsx_runtime_1.jsx)("span", { className: "chevron", "aria-hidden": true, children: "\u203A" })] }) }, e.id))) }))] }));
 }
 
 };
@@ -20986,6 +21339,43 @@ function NuovoEsercizio({ id }) {
         (0, router_1.vai)('esercizi/' + s.id);
     };
     return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-indietro", onClick: () => (0, router_1.vai)(esistente ? 'esercizi/' + e.id : 'esercizi'), children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaIndietro, {}), " ", esistente ? e.nome : 'Esercizi'] }), (0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Esercizio personale" }), (0, jsx_runtime_1.jsxs)("h1", { children: [esistente ? 'Modifica' : 'Nuovo esercizio', (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] })] }), (0, jsx_runtime_1.jsxs)("section", { className: "blocco", children: [(0, jsx_runtime_1.jsxs)("label", { className: "campo", children: [(0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: "Nome *" }), (0, jsx_runtime_1.jsx)("input", { value: e.nome, "aria-invalid": tentato && !e.nome.trim(), placeholder: "Es. Affondi con sandbag", onChange: x => up('nome', x.target.value) })] }), tentato && !e.nome.trim() && (0, jsx_runtime_1.jsx)("p", { className: "errore-campo", role: "alert", children: "Dai un nome all'esercizio." }), (0, jsx_runtime_1.jsx)("span", { className: "etichetta spazio", children: "Gruppo" }), (0, jsx_runtime_1.jsx)("div", { className: "chips wrap", children: esercizi_1.GRUPPI.map(g => (0, jsx_runtime_1.jsx)("button", { type: "button", className: 'chip' + (e.gruppo === g ? ' attiva' : ''), onClick: () => up('gruppo', g), children: g }, g)) }), (0, jsx_runtime_1.jsxs)("div", { className: "griglia-campi spazio-su", children: [(0, jsx_runtime_1.jsxs)("label", { className: "campo", children: [(0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: "Attrezzo" }), (0, jsx_runtime_1.jsx)("select", { value: e.attrezzo, onChange: x => up('attrezzo', x.target.value), children: esercizi_1.ATTREZZI.map(a => (0, jsx_runtime_1.jsx)("option", { children: a }, a)) })] }), (0, jsx_runtime_1.jsxs)("label", { className: "campo", children: [(0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: "Livello" }), (0, jsx_runtime_1.jsx)("select", { value: e.livello, onChange: x => up('livello', x.target.value), children: ['Base', 'Intermedio', 'Avanzato'].map(a => (0, jsx_runtime_1.jsx)("option", { children: a }, a)) })] })] }), (0, jsx_runtime_1.jsx)("span", { className: "etichetta spazio", children: "Come si registra" }), (0, jsx_runtime_1.jsx)("div", { className: "seg piccolo", children: TRACKING.map(([k, l]) => (0, jsx_runtime_1.jsx)("button", { type: "button", className: 'seg-btn' + (e.tracking === k ? ' attiva' : ''), onClick: () => up('tracking', k), children: l }, k)) }), (0, jsx_runtime_1.jsxs)("label", { className: "campo spazio-su", children: [(0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: "Muscoli principali (separati da virgola)" }), (0, jsx_runtime_1.jsx)("input", { value: muscoli, placeholder: "Es. Quadricipiti, Glutei", onChange: x => setMuscoli(x.target.value) })] })] }), (0, jsx_runtime_1.jsxs)("section", { className: "blocco", children: [(0, jsx_runtime_1.jsxs)("label", { className: "campo", children: [(0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: "Esecuzione (un passaggio per riga)" }), (0, jsx_runtime_1.jsx)("textarea", { className: "campo-testo", rows: 4, value: esec, placeholder: 'Posizione di partenza…\nMovimento…', onChange: x => setEsec(x.target.value) })] }), (0, jsx_runtime_1.jsxs)("label", { className: "campo spazio-su", children: [(0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: "Errori da evitare (uno per riga)" }), (0, jsx_runtime_1.jsx)("textarea", { className: "campo-testo", rows: 3, value: err, onChange: x => setErr(x.target.value) })] })] }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-primario largo fisso", onClick: salva, children: "Salva esercizio" }), esistente && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-link-pericolo", onClick: () => setConf(true), children: "Elimina esercizio" }), conf && (0, jsx_runtime_1.jsx)(Foglio_1.Conferma, { testo: "Eliminare l'esercizio? Lo storico degli allenamenti resta, ma l'esercizio non sar\u00E0 pi\u00F9 nella libreria.", ok: "Elimina", pericolo: true, onAnnulla: () => setConf(false), onOk: () => { (0, personali_1.eliminaPersonale)(e.id); (0, router_1.vai)('esercizi'); } })] }));
+}
+};
+defs["@/pages/Oggi"]=function(module,exports,require){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Oggi = Oggi;
+const jsx_runtime_1 = require("react/jsx-runtime");
+// Oggi: solo ciò che serve adesso
+const store_1 = require("../lib/store");
+const router_1 = require("../lib/router");
+const progressione_1 = require("../lib/progressione");
+const periodizzazione_1 = require("../lib/periodizzazione");
+const sport_1 = require("../data/sport");
+const percorsi_1 = require("../data/percorsi");
+const statistiche_1 = require("../lib/statistiche");
+const util_1 = require("../lib/util");
+const Logo_1 = require("../components/Logo");
+const Icone_1 = require("../components/Icone");
+const HomeExtra_1 = require("../components/HomeExtra");
+const Progressi_1 = require("./Progressi");
+function saluto() { const h = new Date().getHours(); return h < 5 ? 'Ancora sveglio' : h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera'; }
+const GIORNI = ['L', 'M', 'M', 'G', 'V', 'S', 'D'];
+function Oggi() {
+    const { sessioni, schede, schedaAttivaId, inCorso, piano, profilo, test } = (0, store_1.useStore)();
+    const scheda = schede.find((x) => x.id === schedaAttivaId);
+    const giorno = scheda ? (0, progressione_1.prossimoGiorno)(scheda, sessioni) : null;
+    const corr = piano ? (0, periodizzazione_1.bloccoCorrente)(piano) : null;
+    const sport = piano ? { ...(0, sport_1.sportDi)(piano.sportId), ...(piano.nome ? { nome: piano.nome, emoji: piano.emoji } : {}) } : null;
+    const senzaScheda = piano && (corr === null || corr === void 0 ? void 0 : corr.blocco) && corr.stato === 'in-corso' && !schede.some((s) => s.id === piano.schedeBlocco[corr.blocco.id]);
+    const guida = (piano === null || piano === void 0 ? void 0 : piano.percorsoId) ? (0, percorsi_1.guidaSettimana)(piano, profilo) : null;
+    const fatti = (0, statistiche_1.giorniAllenatiSettimana)(sessioni);
+    const oggiIdx = (new Date().getDay() + 6) % 7;
+    const serie = (0, statistiche_1.serieSettimane)(sessioni);
+    const durata = giorno ? Math.round(10 + giorno.voci.reduce((t, v) => t + v.serie * (v.recupero + 40) / 60, 0)) : 0;
+    const sett = scheda ? (0, progressione_1.settimanaCorrente)(scheda) : 0;
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina home", children: [(0, jsx_runtime_1.jsxs)("header", { className: "home-top", children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)(Logo_1.LogoMark, { size: 34 }), (0, jsx_runtime_1.jsx)(Logo_1.Wordmark, {})] }), (0, jsx_runtime_1.jsx)(HomeExtra_1.BottoneProfilo, {})] }), (0, jsx_runtime_1.jsxs)("p", { className: "saluto", children: [saluto(), (profilo === null || profilo === void 0 ? void 0 : profilo.nome) ? `, ${profilo.nome}` : '', " \uD83D\uDC4B"] }), inCorso ? (0, jsx_runtime_1.jsxs)("section", { className: "hero-home anim", children: [(0, jsx_runtime_1.jsx)("div", { className: "hero-glow", "aria-hidden": true }), (0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Allenamento in corso" }), (0, jsx_runtime_1.jsx)("h1", { className: "h1-medio", children: inCorso.titolo }), (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-primario", onClick: () => (0, router_1.vai)('allenamento'), children: ["Riprendi ", (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] })] })
+                : scheda && giorno ? (0, jsx_runtime_1.jsxs)("section", { className: "hero-home anim", children: [(0, jsx_runtime_1.jsx)("div", { className: "hero-glow", "aria-hidden": true }), (0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Il tuo allenamento di oggi" }), (0, jsx_runtime_1.jsx)("h1", { className: "h1-medio", children: giorno.nome }), (0, jsx_runtime_1.jsxs)("p", { className: "sotto-chiaro", children: [scheda.nome, " \u00B7 settimana ", sett, " \u00B7 ", giorno.voci.length, " esercizi \u00B7 circa ", durata, " min"] }), (0, jsx_runtime_1.jsxs)("ul", { className: "anteprima-oggi", children: [giorno.voci.slice(0, 4).map((v) => { var _a; return (0, jsx_runtime_1.jsxs)("li", { children: [v.blocco ? '🔗 ' : '', (_a = (0, progressione_1.esercizioDi)(v.esercizioId)) === null || _a === void 0 ? void 0 : _a.nome] }, v.uid); }), giorno.voci.length > 4 && (0, jsx_runtime_1.jsxs)("li", { children: ["+ altri ", giorno.voci.length - 4] })] }), (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-primario", onClick: () => (0, router_1.vai)('allenamento'), children: ["Inizia ", (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] })] })
+                    : (0, jsx_runtime_1.jsxs)("section", { className: "hero-home anim", children: [(0, jsx_runtime_1.jsx)("div", { className: "hero-glow", "aria-hidden": true }), (0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Iniziamo" }), (0, jsx_runtime_1.jsx)("h1", { className: "h1-medio", children: piano ? 'Genera la scheda del blocco.' : 'Per cosa ti vuoi allenare?' }), (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-primario", onClick: () => (0, router_1.vai)(piano ? 'sport' : 'sport/scegli'), children: [piano ? 'Vai al piano' : 'Scegli il tuo obiettivo', " ", (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] }), !piano && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-trasparente spazio-sx", onClick: () => (0, router_1.vai)('schede'), children: "Oppure una scheda" })] }), (0, jsx_runtime_1.jsxs)("section", { className: "blocco settimana-oggi", children: [(0, jsx_runtime_1.jsxs)("div", { className: "so-testa", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Questa settimana" }), serie > 0 && (0, jsx_runtime_1.jsxs)("span", { className: "pill", children: ["\uD83D\uDD25 ", serie, " ", serie === 1 ? 'settimana' : 'settimane', " di fila"] })] }), (0, jsx_runtime_1.jsx)("div", { className: "so-giorni", children: GIORNI.map((d, i) => (0, jsx_runtime_1.jsxs)("span", { className: (fatti.has(i) ? 'fatto ' : '') + (i === oggiIdx ? 'oggi' : ''), children: [(0, jsx_runtime_1.jsx)("small", { children: d }), (0, jsx_runtime_1.jsx)("i", { children: fatti.has(i) ? '✓' : '' })] }, i)) })] }), piano && sport && (corr === null || corr === void 0 ? void 0 : corr.blocco) && (0, jsx_runtime_1.jsxs)("button", { type: "button", className: 'card-sport-home anim f-sfondo-' + corr.blocco.fase, onClick: () => (0, router_1.vai)('sport'), children: [(0, jsx_runtime_1.jsx)("span", { className: "emoji-grande", "aria-hidden": true, children: sport.emoji }), (0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsxs)("span", { className: "eyebrow piccolo chiaro", children: [sport.nome, " \u00B7 ", corr.stato === 'in-corso' ? `settimana ${corr.settimana}/${corr.blocco.settimane}` : corr.stato === 'futuro' ? 'in partenza' : 'concluso'] }), (0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: (0, jsx_runtime_1.jsx)("span", { className: "ellissi", children: corr.blocco.nome }) }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta chiaro", children: senzaScheda ? '⚡ Nuovo blocco: genera la scheda' : corr.stato === 'in-corso' ? `fino al ${(0, util_1.fmtDataBreve)(new Date((0, util_1.dataDa)((0, periodizzazione_1.fineBlocco)(corr.blocco)).getTime() - 86400000).toISOString().slice(0, 10))}` : '' })] }), (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] }), guida && guida.voci.length > 0 && (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-promemoria sec anim", onClick: () => (0, router_1.vai)('sport/settimane'), children: [(0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: "Fuori dalla palestra" }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta", children: guida.voci.slice(0, 2).join(' · ') })] }), (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] }), (0, Progressi_1.testDaFare)(piano, test) && (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-promemoria anim", onClick: () => (0, router_1.vai)('progressi/test'), children: [(0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: "\uD83C\uDFC1 Fine blocco: fai i test" }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta", children: "Salto, sprint, forza: scopri quanto sei migliorato" })] }), (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] }), (0, jsx_runtime_1.jsx)(HomeExtra_1.HomeExtra, {})] }));
 }
 };
 defs["@/pages/Percorso"]=function(module,exports,require){"use strict";
@@ -21113,7 +21503,95 @@ function Profilo() {
     const modificato = JSON.stringify(p) !== JSON.stringify(salvato);
     const b = (0, profilo_1.bmi)(p), z2 = (0, profilo_1.zona2)(p), pro = (0, profilo_1.proteine)(p);
     const pc = (0, profilo_1.prossimoCheck)(checks, (_a = p.checkOgni) !== null && _a !== void 0 ? _a : 4);
-    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-indietro", onClick: () => (0, router_1.vai)('home'), children: [(0, jsx_runtime_1.jsx)(Icone_1.IconaIndietro, {}), " Home"] }), (0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Profilo atleta" }), (0, jsx_runtime_1.jsxs)("h1", { children: [p.nome || 'Tu', (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] })] }), (0, jsx_runtime_1.jsxs)("section", { className: "blocco numeri", children: [(0, jsx_runtime_1.jsx)("h2", { children: "I tuoi numeri" }), (0, jsx_runtime_1.jsxs)("div", { className: "griglia-numeri", children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: b ? b.toFixed(1) : '–' }), (0, jsx_runtime_1.jsx)("span", { children: "BMI" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: (0, profilo_1.fcMax)(p) || '–' }), (0, jsx_runtime_1.jsx)("span", { children: "FC max stimata" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: z2 ? `${z2[0]}-${z2[1]}` : '–' }), (0, jsx_runtime_1.jsx)("span", { children: "Zona 2 (bpm)" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: pro ? `${pro[0]}-${pro[1]}` : '–' }), (0, jsx_runtime_1.jsx)("span", { children: "Proteine g/giorno" })] })] }), (0, jsx_runtime_1.jsx)("p", { className: "card-meta regola", children: "Stime generali: il BMI non distingue muscoli e grasso, la FC massima reale pu\u00F2 variare di \u00B110 bpm." })] }), (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-cta", onClick: () => (0, router_1.vai)('check'), children: [(0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: "\uD83D\uDCF8 Check fisico" }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta", children: checks.length ? `${checks.length} check · prossimo ${pc.scaduto ? 'adesso' : 'il ' + (0, util_1.fmtDataBreve)(pc.data)}` : 'Fai il primo check: foto e misure' })] }), (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] }), (0, jsx_runtime_1.jsx)(ProfiloForm, { p: p, set: setP }), (0, jsx_runtime_1.jsxs)("section", { className: "blocco", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Check fisico" }), (0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: "Ricordami il check ogni" }), (0, jsx_runtime_1.jsx)("div", { className: "seg", children: [2, 4, 6, 8].map(n => { var _a; return (0, jsx_runtime_1.jsxs)("button", { type: "button", className: 'seg-btn' + (((_a = p.checkOgni) !== null && _a !== void 0 ? _a : 4) === n ? ' attiva' : ''), onClick: () => setP({ ...p, checkOgni: n }), children: [n, " sett."] }, n); }) })] }), (0, jsx_runtime_1.jsxs)("section", { className: "blocco", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Backup" }), (0, jsx_runtime_1.jsx)("p", { className: "card-meta", children: "Scarica un file con tutti i dati (allenamenti, schede, piani, check e foto). Salvalo su iCloud Drive o inviatelo per e-mail." }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-secondario", onClick: async () => { await (0, backup_1.scaricaBackup)(true); setMsg('Backup scaricato.'); }, children: "Scarica backup completo" }), msg && (0, jsx_runtime_1.jsx)("p", { className: "msg", role: "status", children: msg })] }), modificato && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-primario largo fisso", onClick: () => { (0, profilo_1.salvaProfilo)(p); setP((0, profilo_1.getProfilo)()); setMsg('Profilo salvato.'); }, children: "Salva profilo" }), (0, jsx_runtime_1.jsx)("p", { className: "nota", children: "Le nuove schede generate useranno il profilo aggiornato. Le schede gi\u00E0 create non cambiano." })] }));
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Tu \u00B7 profilo atleta" }), (0, jsx_runtime_1.jsxs)("h1", { children: [p.nome || 'Tu', (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] })] }), (0, jsx_runtime_1.jsxs)("section", { className: "blocco numeri", children: [(0, jsx_runtime_1.jsx)("h2", { children: "I tuoi numeri" }), (0, jsx_runtime_1.jsxs)("div", { className: "griglia-numeri", children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: b ? b.toFixed(1) : '–' }), (0, jsx_runtime_1.jsx)("span", { children: "BMI" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: (0, profilo_1.fcMax)(p) || '–' }), (0, jsx_runtime_1.jsx)("span", { children: "FC max stimata" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: z2 ? `${z2[0]}-${z2[1]}` : '–' }), (0, jsx_runtime_1.jsx)("span", { children: "Zona 2 (bpm)" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: pro ? `${pro[0]}-${pro[1]}` : '–' }), (0, jsx_runtime_1.jsx)("span", { children: "Proteine g/giorno" })] })] }), (0, jsx_runtime_1.jsx)("p", { className: "card-meta regola", children: "Stime generali: il BMI non distingue muscoli e grasso, la FC massima reale pu\u00F2 variare di \u00B110 bpm." })] }), (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-cta", onClick: () => (0, router_1.vai)('esercizi'), children: [(0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: "\uD83D\uDCDA Libreria esercizi" }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta", children: "Tutti gli esercizi con spiegazione, e quelli creati da te" })] }), (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] }), (0, jsx_runtime_1.jsx)("h2", { className: "titolo-sezione", children: "I tuoi dati" }), (0, jsx_runtime_1.jsx)(ProfiloForm, { p: p, set: setP }), (0, jsx_runtime_1.jsxs)("section", { className: "blocco", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Promemoria check fisico" }), (0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: "Ricordami il check ogni" }), (0, jsx_runtime_1.jsx)("div", { className: "seg", children: [2, 4, 6, 8].map(n => { var _a; return (0, jsx_runtime_1.jsxs)("button", { type: "button", className: 'seg-btn' + (((_a = p.checkOgni) !== null && _a !== void 0 ? _a : 4) === n ? ' attiva' : ''), onClick: () => setP({ ...p, checkOgni: n }), children: [n, " sett."] }, n); }) })] }), (0, jsx_runtime_1.jsxs)("section", { className: "blocco", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Backup" }), (0, jsx_runtime_1.jsx)("p", { className: "card-meta", children: "Scarica un file con tutti i dati (allenamenti, schede, piani, check e foto). Salvalo su iCloud Drive o inviatelo per e-mail." }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-secondario", onClick: async () => { await (0, backup_1.scaricaBackup)(true); setMsg('Backup scaricato.'); }, children: "Scarica backup completo" }), msg && (0, jsx_runtime_1.jsx)("p", { className: "msg", role: "status", children: msg })] }), modificato && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-primario largo fisso", onClick: () => { (0, profilo_1.salvaProfilo)(p); setP((0, profilo_1.getProfilo)()); setMsg('Profilo salvato.'); }, children: "Salva profilo" }), (0, jsx_runtime_1.jsx)("p", { className: "nota", children: "Le nuove schede generate useranno il profilo aggiornato. Le schede gi\u00E0 create non cambiano." })] }));
+}
+};
+defs["@/pages/Progressi"]=function(module,exports,require){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Progressi = Progressi;
+exports.testDaFare = testDaFare;
+exports.Test = Test;
+const jsx_runtime_1 = require("react/jsx-runtime");
+// Progressi: panoramica (costanza, record, massimali, volume) e test atletici
+const react_1 = require("react");
+const router_1 = require("../lib/router");
+const store_1 = require("../lib/store");
+const statistiche_1 = require("../lib/statistiche");
+const test_1 = require("../data/test");
+const sessioni_1 = require("../lib/sessioni");
+const periodizzazione_1 = require("../lib/periodizzazione");
+const util_1 = require("../lib/util");
+const Foglio_1 = require("../components/Foglio");
+const Icone_1 = require("../components/Icone");
+const GIORNI = ['L', 'M', 'M', 'G', 'V', 'S', 'D'];
+function Progressi() {
+    var _a;
+    const { sessioni } = (0, store_1.useStore)();
+    const serie = (0, statistiche_1.serieSettimane)(sessioni);
+    const g = (0, statistiche_1.griglia)(sessioni, 12);
+    const mese = sessioni.filter((s) => Date.now() - new Date(s.inizio).getTime() < 30 * 86400000).length;
+    const rec = (0, react_1.useMemo)(() => (0, statistiche_1.record)(sessioni), [sessioni]);
+    const conGrafico = rec.filter(r => r.carico && r.sedute >= 2);
+    const [sel, setSel] = (0, react_1.useState)(null);
+    const scelto = sel !== null && sel !== void 0 ? sel : (_a = conGrafico[0]) === null || _a === void 0 ? void 0 : _a.id;
+    const vol = (0, statistiche_1.volumeGruppi)(sessioni);
+    if (!sessioni.length)
+        return (0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsx)(Intestazione, {}), (0, jsx_runtime_1.jsxs)("section", { className: "vuoto-card anim", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Ancora nessun allenamento" }), (0, jsx_runtime_1.jsx)("p", { children: "Registra la prima seduta: qui vedrai costanza, record personali e grafici dei tuoi massimali." }), (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "btn-primario", onClick: () => (0, router_1.vai)('allenamento'), children: ["Vai ad Allenati ", (0, jsx_runtime_1.jsx)(Icone_1.IconaFreccia, {})] })] })] });
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsx)(Intestazione, {}), (0, jsx_runtime_1.jsxs)("section", { className: "stats-card anim", children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: serie ? '🔥 ' + serie : '0' }), (0, jsx_runtime_1.jsx)("span", { children: serie === 1 ? 'settimana di fila' : 'settimane di fila' })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: mese }), (0, jsx_runtime_1.jsx)("span", { children: "allenamenti in 30 giorni" })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("strong", { children: sessioni.length }), (0, jsx_runtime_1.jsx)("span", { children: "totali" })] })] }), (0, jsx_runtime_1.jsxs)("section", { className: "blocco", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Costanza \u00B7 ultime 12 settimane" }), (0, jsx_runtime_1.jsxs)("div", { className: "heatmap", role: "img", "aria-label": `Allenamenti nelle ultime 12 settimane: ${g.flat().reduce((a, b) => a + b, 0)}`, children: [(0, jsx_runtime_1.jsx)("div", { className: "hm-giorni", "aria-hidden": true, children: GIORNI.map((d, i) => (0, jsx_runtime_1.jsx)("span", { children: d }, i)) }), g.map((w, i) => (0, jsx_runtime_1.jsx)("div", { className: "hm-col", children: w.map((n, j) => (0, jsx_runtime_1.jsx)("i", { className: n ? (n > 1 ? 'on2' : 'on') : '' }, j)) }, i))] })] }), conGrafico.length > 0 && scelto && (0, jsx_runtime_1.jsxs)("section", { className: "blocco", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Massimale stimato" }), (0, jsx_runtime_1.jsx)("div", { className: "chips", children: conGrafico.slice(0, 12).map(r => (0, jsx_runtime_1.jsx)("button", { type: "button", className: 'chip' + (scelto === r.id ? ' attiva' : ''), onClick: () => setSel(r.id), children: r.nome.split(' (')[0] }, r.id)) }), (0, jsx_runtime_1.jsx)(Grafico, { punti: (0, statistiche_1.andamento)(scelto, sessioni) })] }), (0, jsx_runtime_1.jsx)("h2", { className: "titolo-sezione", children: "Record personali" }), (0, jsx_runtime_1.jsx)("ul", { className: "lista", children: rec.slice(0, 10).map(r => (0, jsx_runtime_1.jsx)("li", { children: (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-esercizio", onClick: () => (0, router_1.vai)('esercizi/' + r.id), children: [(0, jsx_runtime_1.jsx)("span", { className: "rm-icona", "aria-hidden": true, children: r.nuovo ? '🆕' : '🏆' }), (0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: (0, jsx_runtime_1.jsx)("span", { className: "ellissi", children: r.nome }) }), (0, jsx_runtime_1.jsxs)("span", { className: "card-meta", children: [r.carico ? `${(0, util_1.fmtKg)(r.best.kg)} kg × ${r.best.reps} · max stimato ${(0, util_1.fmtKg)(Math.round(r.best.valore * 2) / 2)} kg` : `${r.best.reps} ${r.best.kg ? '+' + (0, util_1.fmtKg)(r.best.kg) + ' kg' : ''}`, " \u00B7 ", (0, util_1.fmtDataBreve)(r.best.data)] })] }), r.migliora >= 1 && (0, jsx_runtime_1.jsxs)("span", { className: "pill mini", children: ["+", r.migliora.toFixed(0), "%"] })] }) }, r.id)) }), vol.length > 0 && (0, jsx_runtime_1.jsxs)("section", { className: "blocco spazio-su", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Serie per gruppo muscolare" }), (0, jsx_runtime_1.jsx)("p", { className: "card-meta", children: "Questa settimana rispetto alla media delle 4 precedenti" }), (0, jsx_runtime_1.jsx)("ul", { className: "barre-vol", children: vol.map(v => {
+                            const max = Math.max(...vol.map(x => Math.max(x.ora, x.media)), 1);
+                            return (0, jsx_runtime_1.jsxs)("li", { children: [(0, jsx_runtime_1.jsx)("span", { className: "bv-nome", children: v.gruppo }), (0, jsx_runtime_1.jsxs)("span", { className: "bv-barra", children: [(0, jsx_runtime_1.jsx)("i", { style: { width: (v.ora / max) * 100 + '%' } }), (0, jsx_runtime_1.jsx)("b", { style: { left: (v.media / max) * 100 + '%' }, title: "media" })] }), (0, jsx_runtime_1.jsxs)("span", { className: "bv-num", children: [v.ora, (0, jsx_runtime_1.jsxs)("small", { children: [" / ", v.media] })] })] }, v.gruppo);
+                        }) })] })] }));
+}
+function Intestazione() {
+    return (0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Come stai migliorando" }), (0, jsx_runtime_1.jsxs)("h1", { children: ["Progressi", (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] })] });
+}
+function Grafico({ punti }) {
+    if (punti.length < 2)
+        return (0, jsx_runtime_1.jsx)("p", { className: "vuoto", children: "Servono almeno 2 sedute." });
+    const W = 300, H = 110, pad = 10;
+    const min = Math.min(...punti.map(p => p.valore)), max = Math.max(...punti.map(p => p.valore));
+    const xy = punti.map((p, i) => [pad + (i * (W - 2 * pad)) / (punti.length - 1), H - pad - (max === min ? (H - 2 * pad) / 2 : ((p.valore - min) * (H - 2 * pad)) / (max - min))]);
+    const delta = (punti[punti.length - 1].valore / punti[0].valore - 1) * 100;
+    return (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("svg", { className: "grafico", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Andamento del massimale stimato", children: [(0, jsx_runtime_1.jsx)("defs", { children: (0, jsx_runtime_1.jsxs)("linearGradient", { id: "gp", x1: "0", x2: "1", children: [(0, jsx_runtime_1.jsx)("stop", { offset: "0", stopColor: "#FF2D87" }), (0, jsx_runtime_1.jsx)("stop", { offset: "1", stopColor: "#FF8A1F" })] }) }), (0, jsx_runtime_1.jsx)("polyline", { points: xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' '), fill: "none", stroke: "url(#gp)", strokeWidth: "3", strokeLinejoin: "round", strokeLinecap: "round" }), xy.map(([x, y], i) => (0, jsx_runtime_1.jsx)("circle", { cx: x, cy: y, r: i === xy.length - 1 ? 4.5 : 2.5, fill: "#FF2D87" }, i))] }), (0, jsx_runtime_1.jsxs)("p", { className: "card-meta", children: [(0, util_1.fmtDataBreve)(punti[0].data), ": ", (0, util_1.fmtKg)(Math.round(punti[0].valore)), " kg \u2192 oggi ", (0, util_1.fmtKg)(Math.round(punti[punti.length - 1].valore)), " kg ", (0, jsx_runtime_1.jsxs)("strong", { className: delta >= 0 ? 'giu-bene' : 'su-male', children: ["(", delta >= 0 ? '+' : '', delta.toFixed(0), "%)"] })] })] });
+}
+/* ───────── Test atletici ───────── */
+function testDaFare(piano, test) {
+    if (!piano)
+        return false;
+    const c = (0, periodizzazione_1.bloccoCorrente)(piano);
+    if (c.stato !== 'in-corso' || !c.blocco)
+        return false;
+    const giorniAllaFine = ((0, util_1.dataDa)((0, periodizzazione_1.fineBlocco)(c.blocco)).getTime() - Date.now()) / 86400000;
+    const recente = test.some(t => Date.now() - new Date(t.data).getTime() < 14 * 86400000);
+    return giorniAllaFine <= 7 && !recente && ['base', 'forza', 'potenza'].includes(c.blocco.fase);
+}
+function Test() {
+    const { test, piano, sessioni } = (0, store_1.useStore)();
+    const [apri, setApri] = (0, react_1.useState)(null);
+    const [cat, setCat] = (0, react_1.useState)('Tutti');
+    const daFare = testDaFare(piano, test);
+    const storia = (id) => test.filter((t) => t.testId === id).sort((a, b) => a.data.localeCompare(b.data));
+    const fatti = test_1.TEST.filter(t => storia(t.id).length);
+    const lista = test_1.TEST.filter(t => cat === 'Tutti' || t.categoria === cat);
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Misura i tuoi progressi" }), (0, jsx_runtime_1.jsxs)("h1", { children: ["Test atletici", (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] })] }), (0, jsx_runtime_1.jsxs)("div", { className: 'avviso' + (daFare ? '' : ' info'), children: [(0, jsx_runtime_1.jsx)("strong", { children: daFare ? '🏁 Fine blocco: è il momento dei test' : 'Quando farli' }), (0, jsx_runtime_1.jsx)("p", { children: daFare ? 'Il blocco finisce questa settimana: ripeti i test che hai scelto per vedere se il lavoro ha funzionato.' : 'All\'inizio del percorso e alla fine di ogni blocco, sempre nelle stesse condizioni (riposato, dopo il riscaldamento, stessa superficie).' })] }), (0, jsx_runtime_1.jsx)("div", { className: "chips", children: ['Tutti', ...test_1.CATEGORIE_TEST].map(c => (0, jsx_runtime_1.jsx)("button", { type: "button", className: 'chip' + (cat === c ? ' attiva' : ''), onClick: () => setCat(c), children: c }, c)) }), (0, jsx_runtime_1.jsx)("ul", { className: "lista", children: lista.map(t => {
+                    const st = storia(t.id), ult = st[st.length - 1], prec = st[st.length - 2];
+                    const d = ult && prec ? ult.valore - prec.valore : null;
+                    const bene = d !== null && (t.meglio === 'alto' ? d > 0 : d < 0);
+                    const stima = t.eid ? (0, sessioni_1.migliorE1rm)(t.eid, sessioni, 90) : 0;
+                    return (0, jsx_runtime_1.jsx)("li", { children: (0, jsx_runtime_1.jsxs)("button", { type: "button", className: "card-test", onClick: () => setApri(t.id), children: [(0, jsx_runtime_1.jsxs)("span", { className: "card-testo", children: [(0, jsx_runtime_1.jsx)("span", { className: "eyebrow piccolo", children: t.categoria }), (0, jsx_runtime_1.jsx)("span", { className: "card-titolo", children: t.nome }), (0, jsx_runtime_1.jsx)("span", { className: "card-meta", children: ult ? `Ultimo: ${(0, util_1.fmtData)(ult.data)}${st.length > 1 ? ` · ${st.length} misure` : ''}` : stima ? `Stimato dagli allenamenti: ${(0, util_1.fmtKg)(Math.round(stima * 2) / 2)} kg` : 'Non ancora misurato' })] }), (0, jsx_runtime_1.jsxs)("span", { className: "ct-valore", children: [ult ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("strong", { children: fmtNum(ult.valore, t) }), (0, jsx_runtime_1.jsx)("small", { children: t.unita })] }) : (0, jsx_runtime_1.jsx)("span", { className: "piu", children: "+" }), d !== null && (0, jsx_runtime_1.jsxs)("em", { className: bene ? 'giu-bene' : d === 0 ? '' : 'su-male', children: [d > 0 ? '+' : '', fmtNum(d, t)] })] })] }) }, t.id);
+                }) }), fatti.some(t => t.id === 'cooper') && (0, jsx_runtime_1.jsxs)("p", { className: "nota", children: ["VO2max stimato dall'ultimo Cooper: ", (0, test_1.vo2Cooper)(storia('cooper').slice(-1)[0].valore).toFixed(1).replace('.', ','), " ml/kg/min"] }), apri && (0, jsx_runtime_1.jsx)(FoglioTest, { id: apri, storia: storia(apri), onChiudi: () => setApri(null) })] }));
+}
+const fmtNum = (n, t) => { var _a, _b; return (Math.round(n * Math.pow(10, (_a = t.decimali) !== null && _a !== void 0 ? _a : 1)) / Math.pow(10, (_b = t.decimali) !== null && _b !== void 0 ? _b : 1)).toLocaleString('it-IT'); };
+function FoglioTest({ id, storia, onChiudi }) {
+    const t = (0, test_1.testDi)(id);
+    const [val, setVal] = (0, react_1.useState)('');
+    const [data, setData] = (0, react_1.useState)((0, util_1.oggiISO)());
+    const [conf, setConf] = (0, react_1.useState)(null);
+    const v = (0, util_1.num)(val);
+    const errore = val !== '' && (v === null || v <= 0) ? 'Inserisci un numero valido.' : '';
+    const salva = () => { if (!v)
+        return; (0, store_1.setStato)({ test: [...(0, store_1.getStato)().test, { id: (0, util_1.uid)(), testId: id, data, valore: v }] }); setVal(''); };
+    return (0, jsx_runtime_1.jsxs)(Foglio_1.Foglio, { titolo: t.nome, onChiudi: onChiudi, azioni: (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-primario", disabled: !v, onClick: salva, children: "Salva risultato" }), children: [(0, jsx_runtime_1.jsx)("ol", { className: "passi", children: t.come.map((c, i) => (0, jsx_runtime_1.jsx)("li", { children: c }, i)) }), (0, jsx_runtime_1.jsxs)("div", { className: "griglia-campi spazio-su", children: [(0, jsx_runtime_1.jsxs)("label", { className: "campo", children: [(0, jsx_runtime_1.jsxs)("span", { className: "etichetta", children: ["Risultato (", t.unita, ")"] }), (0, jsx_runtime_1.jsx)("input", { inputMode: "decimal", value: val, "aria-invalid": !!errore, placeholder: t.meglio === 'basso' ? 'es. 1,85' : '', onChange: e => setVal(e.target.value) })] }), (0, jsx_runtime_1.jsxs)("label", { className: "campo", children: [(0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: "Data" }), (0, jsx_runtime_1.jsx)("input", { type: "date", value: data, max: (0, util_1.oggiISO)(), onChange: e => e.target.value && setData(e.target.value) })] })] }), errore && (0, jsx_runtime_1.jsx)("p", { className: "errore-campo", children: errore }), id === 'cooper' && v ? (0, jsx_runtime_1.jsxs)("p", { className: "card-meta regola", children: ["VO2max stimato: ", (0, test_1.vo2Cooper)(v).toFixed(1).replace('.', ','), " ml/kg/min"] }) : null, storia.length > 0 && (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("h3", { className: "etichetta spazio", children: "Storico" }), (0, jsx_runtime_1.jsx)("ul", { className: "elenco-semplice", children: [...storia].reverse().map(x => (0, jsx_runtime_1.jsxs)("li", { children: [(0, jsx_runtime_1.jsx)("span", { children: (0, util_1.fmtData)(x.data) }), (0, jsx_runtime_1.jsxs)("span", { children: [(0, jsx_runtime_1.jsxs)("strong", { children: [fmtNum(x.valore, t), " ", t.unita] }), " ", (0, jsx_runtime_1.jsx)("button", { type: "button", className: "link piccolo", onClick: () => setConf(x.id), children: "Elimina" })] })] }, x.id)) })] }), conf && (0, jsx_runtime_1.jsx)(Foglio_1.Conferma, { testo: "Eliminare questo risultato?", ok: "Elimina", pericolo: true, onAnnulla: () => setConf(null), onOk: () => { (0, store_1.setStato)({ test: (0, store_1.getStato)().test.filter((x) => x.id !== conf) }); setConf(null); } })] });
 }
 };
 defs["@/pages/Prossimamente"]=function(module,exports,require){"use strict";
@@ -21158,7 +21636,7 @@ function ElencoSchede() {
         (0, store_1.salvaScheda)(s);
         (0, router_1.vai)('schede/' + s.id);
     };
-    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Programmi" }), (0, jsx_runtime_1.jsxs)("h1", { children: ["Schede", (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] })] }), schede.length > 0 && ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("h2", { className: "titolo-sezione primo", children: "Le tue schede" }), (0, jsx_runtime_1.jsx)("ul", { className: "lista", children: schede.map(s => ((0, jsx_runtime_1.jsx)("li", { children: (0, jsx_runtime_1.jsxs)("button", { type: "button", className: 'card-esercizio' + (s.id === schedaAttivaId ? ' attiva-bordo' : ''), onClick: () => (0, router_1.vai)('schede/' + s.id), children: [(0, jsx_runtime_1.jsx)("div", { className: 'avatar ' + (s.pianoId ? 'g-potenza' : 'g-gambe'), children: (0, jsx_runtime_1.jsx)("span", { className: "lettera", children: s.nome.slice(0, 1).toUpperCase() }) }), (0, jsx_runtime_1.jsxs)("div", { className: "card-testo", children: [(0, jsx_runtime_1.jsxs)("div", { className: "card-titolo", children: [(0, jsx_runtime_1.jsx)("span", { className: "ellissi", children: s.nome }), s.id === schedaAttivaId && (0, jsx_runtime_1.jsx)("span", { className: "pill mini", children: "Attiva" })] }), (0, jsx_runtime_1.jsxs)("div", { className: "card-meta", children: [s.pianoId ? 'Piano sport · ' : '', progressione_1.OBIETTIVI[s.obiettivo].label, " \u00B7 ", s.giorni.length, " ", s.giorni.length === 1 ? 'giorno' : 'giorni', " \u00B7 settimana ", (0, progressione_1.settimanaCorrente)(s)] })] }), (0, jsx_runtime_1.jsx)("span", { className: "chevron", "aria-hidden": true, children: "\u203A" })] }) }, s.id))) })] })), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-aggiungi", onClick: crea, children: "+ Crea scheda personalizzata" }), (0, jsx_runtime_1.jsx)("h2", { className: "titolo-sezione", children: "Per sportivi" }), (0, jsx_runtime_1.jsx)("div", { className: "griglia-programmi", children: programmi_1.PROGRAMMI.filter(p => p.perAtleti).map((p, i) => (0, jsx_runtime_1.jsx)(CardProgramma, { id: p.id, i: i }, p.id)) }), (0, jsx_runtime_1.jsx)("h2", { className: "titolo-sezione", children: "Programmi classici" }), (0, jsx_runtime_1.jsx)("div", { className: "griglia-programmi", children: programmi_1.PROGRAMMI.filter(p => !p.perAtleti).map((p, i) => (0, jsx_runtime_1.jsx)(CardProgramma, { id: p.id, i: i }, p.id)) })] }));
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina", children: [(0, jsx_runtime_1.jsxs)("header", { className: "intestazione", children: [(0, jsx_runtime_1.jsx)("p", { className: "eyebrow", children: "Programmi" }), (0, jsx_runtime_1.jsxs)("h1", { children: ["Schede", (0, jsx_runtime_1.jsx)("span", { className: "punto", children: "." })] })] }), schede.length > 0 && ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("h2", { className: "titolo-sezione primo", children: "Le tue schede" }), (0, jsx_runtime_1.jsx)("ul", { className: "lista", children: schede.map(s => ((0, jsx_runtime_1.jsx)("li", { children: (0, jsx_runtime_1.jsxs)("button", { type: "button", className: 'card-esercizio' + (s.id === schedaAttivaId ? ' attiva-bordo' : ''), onClick: () => (0, router_1.vai)('schede/' + s.id), children: [(0, jsx_runtime_1.jsx)("div", { className: 'avatar ' + (s.pianoId ? 'g-potenza' : 'g-gambe'), children: (0, jsx_runtime_1.jsx)("span", { className: "lettera", children: s.nome.slice(0, 1).toUpperCase() }) }), (0, jsx_runtime_1.jsxs)("div", { className: "card-testo", children: [(0, jsx_runtime_1.jsxs)("div", { className: "card-titolo", children: [(0, jsx_runtime_1.jsx)("span", { className: "ellissi", children: s.nome }), s.id === schedaAttivaId && (0, jsx_runtime_1.jsx)("span", { className: "pill mini", children: "Attiva" })] }), (0, jsx_runtime_1.jsxs)("div", { className: "card-meta", children: [s.pianoId ? 'Piano · ' : '', progressione_1.OBIETTIVI[s.obiettivo].label, " \u00B7 ", s.giorni.length, " ", s.giorni.length === 1 ? 'giorno' : 'giorni', " \u00B7 settimana ", (0, progressione_1.settimanaCorrente)(s)] })] }), (0, jsx_runtime_1.jsx)("span", { className: "chevron", "aria-hidden": true, children: "\u203A" })] }) }, s.id))) })] })), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-aggiungi", onClick: crea, children: "+ Crea scheda personalizzata" }), (0, jsx_runtime_1.jsx)("h2", { className: "titolo-sezione", children: "Per sportivi" }), (0, jsx_runtime_1.jsx)("div", { className: "griglia-programmi", children: programmi_1.PROGRAMMI.filter(p => p.perAtleti).map((p, i) => (0, jsx_runtime_1.jsx)(CardProgramma, { id: p.id, i: i }, p.id)) }), (0, jsx_runtime_1.jsx)("h2", { className: "titolo-sezione", children: "Programmi classici" }), (0, jsx_runtime_1.jsx)("div", { className: "griglia-programmi", children: programmi_1.PROGRAMMI.filter(p => !p.perAtleti).map((p, i) => (0, jsx_runtime_1.jsx)(CardProgramma, { id: p.id, i: i }, p.id)) })] }));
 }
 function CardProgramma({ id, i }) {
     const p = programmi_1.PROGRAMMI.find(x => x.id === id);
@@ -21252,6 +21730,7 @@ const Foglio_1 = require("../components/Foglio");
 const Icone_1 = require("../components/Icone");
 const adatta_1 = require("../lib/adatta");
 const CreaBlocco_1 = require("../components/CreaBlocco");
+const PreSeduta_1 = require("../components/PreSeduta");
 function SessioneAttiva({ s }) {
     const { schede, sessioni } = (0, store_1.useStore)();
     const scheda = schede.find(x => x.id === s.schedaId);
@@ -21271,7 +21750,7 @@ function SessioneAttiva({ s }) {
         const fin = (0, store_1.concludiInCorso)();
         (0, router_1.vai)(fin ? 'allenamento/sessione/' + fin.id : 'allenamento');
     };
-    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina sessione", children: [(0, jsx_runtime_1.jsx)("header", { className: "testa-sessione", children: (0, jsx_runtime_1.jsxs)("div", { className: "min0", children: [(0, jsx_runtime_1.jsxs)("p", { className: "eyebrow", children: ["In corso \u00B7 ", (0, util_1.fmtTimer)((ora - new Date(s.inizio).getTime()) / 1000)] }), (0, jsx_runtime_1.jsx)("h1", { className: "titolo-sessione", children: s.titolo }), (0, jsx_runtime_1.jsxs)("div", { className: "meta-sessione", children: [s.settimana && (0, jsx_runtime_1.jsxs)("span", { className: "pill", children: ["Settimana ", s.settimana] }), deload && (0, jsx_runtime_1.jsx)("span", { className: "pill scarico", children: "Scarico" }), (0, jsx_runtime_1.jsxs)("span", { className: "contatore", children: [fatte, "/", totali, " serie"] })] })] }) }), (0, jsx_runtime_1.jsx)("div", { className: "progresso", children: (0, jsx_runtime_1.jsx)("div", { style: { width: (totali ? (fatte / totali) * 100 : 0) + '%' } }) }), s.voci.map((v, iv) => {
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "pagina sessione", children: [(0, jsx_runtime_1.jsx)("header", { className: "testa-sessione", children: (0, jsx_runtime_1.jsxs)("div", { className: "min0", children: [(0, jsx_runtime_1.jsxs)("p", { className: "eyebrow", children: ["In corso \u00B7 ", (0, util_1.fmtTimer)((ora - new Date(s.inizio).getTime()) / 1000)] }), (0, jsx_runtime_1.jsx)("h1", { className: "titolo-sessione", children: s.titolo }), (0, jsx_runtime_1.jsxs)("div", { className: "meta-sessione", children: [s.settimana && (0, jsx_runtime_1.jsxs)("span", { className: "pill", children: ["Settimana ", s.settimana] }), deload && (0, jsx_runtime_1.jsx)("span", { className: "pill scarico", children: "Scarico" }), (0, jsx_runtime_1.jsxs)("span", { className: "contatore", children: [fatte, "/", totali, " serie"] })] })] }) }), (0, jsx_runtime_1.jsx)("div", { className: "progresso", children: (0, jsx_runtime_1.jsx)("div", { style: { width: (totali ? (fatte / totali) * 100 : 0) + '%' } }) }), (0, jsx_runtime_1.jsx)(PreSeduta_1.PreSeduta, { s: s }), s.voci.map((v, iv) => {
                 const e = (0, progressione_1.esercizioDi)(v.esercizioId);
                 if (!e)
                     return null;
@@ -21303,7 +21782,7 @@ function SessioneAttiva({ s }) {
                                         return { ...vv, serie: [...vv.serie, { kg: ult?.kg ?? null, reps: ult?.reps ?? null, fatto: false }] };
                                     }), children: "+ Serie" }), v.serie.length > 1 && (0, jsx_runtime_1.jsx)("button", { type: "button", className: "chip", onClick: () => aggiornaVoce(v.uid, vv => ({ ...vv, serie: vv.serie.slice(0, -1) })), children: "\u2212 Serie" }), (0, jsx_runtime_1.jsxs)("label", { className: "rpe", children: ["RPE", (0, jsx_runtime_1.jsxs)("select", { value: v.rpe ?? '', onChange: ev => aggiornaVoce(v.uid, vv => ({ ...vv, rpe: ev.target.value ? Number(ev.target.value) : undefined })), children: [(0, jsx_runtime_1.jsx)("option", { value: "", children: "\u2013" }), [6, 7, 7.5, 8, 8.5, 9, 9.5, 10].map(r => (0, jsx_runtime_1.jsx)("option", { value: r, children: r }, r))] })] }), (0, jsx_runtime_1.jsxs)("span", { className: "recupero-info", children: v.blocco ? [(0, adatta_1.recuperoDopo)(s.voci, iv) ? `Poi ${(0, adatta_1.recuperoDopo)(s.voci, iv)}s` : 'Poi subito il prossimo'] : ["Recupero ", v.recupero, "s"] })] })] }, v.uid));
                 return primoB ? [testaBlocco, sezione] : sezione;
-            }), (0, jsx_runtime_1.jsxs)("div", { className: "riga-bottoni", children: [(0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-aggiungi", onClick: () => setPicker(true), children: "+ Esercizio" }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-aggiungi", onClick: () => setFoglioBlocco(true), children: "+ Superserie / circuito" })] }), fogliBlocco && (0, jsx_runtime_1.jsx)(CreaBlocco_1.CreaBlocco, { onChiudi: () => setFoglioBlocco(false), onCrea: voci => { (0, store_1.aggiornaInCorso)({ ...s, voci: [...s.voci, ...voci.map(x => ({ uid: (0, util_1.uid)(), esercizioId: x.esercizioId, recupero: x.recupero, blocco: x.blocco, serie: Array.from({ length: x.serie }, () => ({ kg: null, reps: x.repMax, fatto: false })) }))] }); setFoglioBlocco(false); } }), (0, jsx_runtime_1.jsxs)("label", { className: "note-sessione", children: [(0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: "Note" }), (0, jsx_runtime_1.jsx)("textarea", { rows: 2, placeholder: "Come ti sei sentito, sensazioni, dolori\u2026", value: s.note ?? '', onChange: ev => (0, store_1.aggiornaInCorso)({ ...s, note: ev.target.value }) })] }), (0, jsx_runtime_1.jsxs)("div", { className: "azioni-fine", children: [(0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-secondario", onClick: () => setConferma('annulla'), children: "Annulla" }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-primario largo", onClick: () => (fatte < totali ? setConferma('fine') : concludi()), children: "Concludi allenamento" })] }), (0, jsx_runtime_1.jsx)(TimerRecupero_1.TimerRecupero, { fine: timer.fine, totale: timer.totale, onCambia: cambiaTimer }), picker && (0, jsx_runtime_1.jsx)(SceltaEsercizio_1.SceltaEsercizio, { onChiudi: () => setPicker(false), onScegli: id => { (0, store_1.aggiornaInCorso)({ ...s, voci: [...s.voci, (0, sessioni_1.nuovaVoceSessione)(id)] }); setPicker(false); } }), conferma === 'fine' && (0, jsx_runtime_1.jsx)(Foglio_1.Conferma, { testo: `Hai completato ${fatte} serie su ${totali}. Le serie non spuntate non verranno conteggiate per la progressione. Concludere?`, ok: "Concludi", onOk: concludi, onAnnulla: () => setConferma(null) }), conferma === 'annulla' && (0, jsx_runtime_1.jsx)(Foglio_1.Conferma, { testo: "Vuoi annullare l'allenamento? Tutti i dati inseriti andranno persi.", ok: "Annulla allenamento", pericolo: true, onOk: () => { cambiaTimer(null, 0); (0, store_1.annullaInCorso)(); setConferma(null); }, onAnnulla: () => setConferma(null) }), conferma && typeof conferma === 'object' && (0, jsx_runtime_1.jsx)(Foglio_1.Conferma, { testo: "Rimuovere questo esercizio dall'allenamento di oggi?", ok: "Rimuovi", pericolo: true, onOk: () => { (0, store_1.aggiornaInCorso)({ ...s, voci: s.voci.filter(v => v.uid !== conferma.rimuovi) }); setConferma(null); }, onAnnulla: () => setConferma(null) })] }));
+            }), (0, jsx_runtime_1.jsxs)("div", { className: "riga-bottoni", children: [(0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-aggiungi", onClick: () => setPicker(true), children: "+ Esercizio" }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-aggiungi", onClick: () => setFoglioBlocco(true), children: "+ Superserie / circuito" })] }), fogliBlocco && (0, jsx_runtime_1.jsx)(CreaBlocco_1.CreaBlocco, { onChiudi: () => setFoglioBlocco(false), onCrea: voci => { (0, store_1.aggiornaInCorso)({ ...s, voci: [...s.voci, ...voci.map(x => ({ uid: (0, util_1.uid)(), esercizioId: x.esercizioId, recupero: x.recupero, blocco: x.blocco, serie: Array.from({ length: x.serie }, () => ({ kg: null, reps: x.repMax, fatto: false })) }))] }); setFoglioBlocco(false); } }), (0, jsx_runtime_1.jsx)(PreSeduta_1.Defaticamento, { s: s }), (0, jsx_runtime_1.jsxs)("label", { className: "note-sessione", children: [(0, jsx_runtime_1.jsx)("span", { className: "etichetta", children: "Note" }), (0, jsx_runtime_1.jsx)("textarea", { rows: 2, placeholder: "Come ti sei sentito, sensazioni, dolori\u2026", value: s.note ?? '', onChange: ev => (0, store_1.aggiornaInCorso)({ ...s, note: ev.target.value }) })] }), (0, jsx_runtime_1.jsxs)("div", { className: "azioni-fine", children: [(0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-secondario", onClick: () => setConferma('annulla'), children: "Annulla" }), (0, jsx_runtime_1.jsx)("button", { type: "button", className: "btn-primario largo", onClick: () => (fatte < totali ? setConferma('fine') : concludi()), children: "Concludi allenamento" })] }), (0, jsx_runtime_1.jsx)(TimerRecupero_1.TimerRecupero, { fine: timer.fine, totale: timer.totale, onCambia: cambiaTimer }), picker && (0, jsx_runtime_1.jsx)(SceltaEsercizio_1.SceltaEsercizio, { onChiudi: () => setPicker(false), onScegli: id => { (0, store_1.aggiornaInCorso)({ ...s, voci: [...s.voci, (0, sessioni_1.nuovaVoceSessione)(id)] }); setPicker(false); } }), conferma === 'fine' && (0, jsx_runtime_1.jsx)(Foglio_1.Conferma, { testo: `Hai completato ${fatte} serie su ${totali}. Le serie non spuntate non verranno conteggiate per la progressione. Concludere?`, ok: "Concludi", onOk: concludi, onAnnulla: () => setConferma(null) }), conferma === 'annulla' && (0, jsx_runtime_1.jsx)(Foglio_1.Conferma, { testo: "Vuoi annullare l'allenamento? Tutti i dati inseriti andranno persi.", ok: "Annulla allenamento", pericolo: true, onOk: () => { cambiaTimer(null, 0); (0, store_1.annullaInCorso)(); setConferma(null); }, onAnnulla: () => setConferma(null) }), conferma && typeof conferma === 'object' && (0, jsx_runtime_1.jsx)(Foglio_1.Conferma, { testo: "Rimuovere questo esercizio dall'allenamento di oggi?", ok: "Rimuovi", pericolo: true, onOk: () => { (0, store_1.aggiornaInCorso)({ ...s, voci: s.voci.filter(v => v.uid !== conferma.rimuovi) }); setConferma(null); }, onAnnulla: () => setConferma(null) })] }));
 }
 
 };
