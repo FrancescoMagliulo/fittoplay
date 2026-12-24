@@ -1,5 +1,5 @@
 // Service worker: "network first" per avere sempre l'ultima versione, con fallback offline.
-const CACHE = 'fittoplay-v3';
+const CACHE = 'fittoplay-v5';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest'])).then(() => self.skipWaiting()));
 });
